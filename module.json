@@ -1,0 +1,39 @@
+{
+  "id": "eda-dragon-scale-dice",
+  "title": "Eda's Dice Collection",
+  "description": "41 complete seven-die sets: 23 requested concept refinements and 18 preserved favourites; original slots 19 and 20 removed.",
+  "version": "1.3.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Eda"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "dice-so-nice",
+        "type": "module",
+        "compatibility": {
+          "minimum": "6.4.5",
+          "verified": "6.4.6"
+        },
+        "manifest": "https://gitlab.com/riccisi/foundryvtt-dice-so-nice/-/raw/6.4.6/module/module.json"
+      }
+    ]
+  },
+  "readme": "README.md",
+  "license": "LICENSE.md",
+  "changelog": "CHANGELOG.md",
+  "url": "https://github.com/edakanari/eda-dice-collection",
+  "manifest": "https://github.com/edakanari/eda-dice-collection/releases/latest/download/module.json",
+  "download": "https://github.com/edakanari/eda-dice-collection/releases/download/v1.3.0/eda-dice-collection-v1.3.0.zip",
+  "bugs": "https://github.com/edakanari/eda-dice-collection/issues"
+}
