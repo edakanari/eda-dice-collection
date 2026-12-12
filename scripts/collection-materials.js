@@ -35,7 +35,7 @@ export function processCrystalMaterial(style,type,material,appearance={}){
     if(material.isMeshPhysicalMaterial){material.clearcoat=.02;material.specularIntensity=.1;}
     material.roughness=.32;
   }
-  material.customProgramCacheKey=()=>`eda-collection-1.4.0:${style.key}:${tag}:${material.userData.edaCoin?'coin':'solid'}`;
+  material.customProgramCacheKey=()=>`eda-collection-1.5.0:${style.key}:${tag}:${material.userData.edaCoin?'coin':'solid'}`;
 }
 export function compileCrystalMaterial(style,shader,material){
   const tag=tagOf(material);

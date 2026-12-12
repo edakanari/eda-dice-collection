@@ -2,7 +2,7 @@
   "id": "eda-dragon-scale-dice",
   "title": "Eda's Dice Collection",
   "description": "41 crafted ten-die sets, including matching D2, coin and Fate dice, organic resin inclusions and physical material finishes.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14",
@@ -34,6 +34,6 @@
   "changelog": "CHANGELOG.md",
   "url": "https://github.com/edakanari/eda-dice-collection",
   "manifest": "https://github.com/edakanari/eda-dice-collection/releases/latest/download/module.json",
-  "download": "https://github.com/edakanari/eda-dice-collection/releases/download/v1.4.0/eda-dice-collection-v1.4.0.zip",
+  "download": "https://github.com/edakanari/eda-dice-collection/releases/download/v1.5.0/eda-dice-collection-v1.5.0.zip",
   "bugs": "https://github.com/edakanari/eda-dice-collection/issues"
 }

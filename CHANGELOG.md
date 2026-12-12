@@ -1,8 +1,19 @@
 # Changelog
 
+## 1.5.0
+
+- Revise all ten dice in 23 sets, including their D2, heads/tails coin and Fate die.
+- Restore the sun and pentagram on Emberfrost Sigil. Give Rainbow Opalite reflective rainbow numerals and Cotton Candy Clouds distinct pink and blue layers.
+- Add pointed arches to Midnight Cathedral, branching lightning to Stormglass and glowing fissures beneath rough basalt on Molten Obsidian.
+- Adjust the height of raised numbers on revised D6 and Fate dice and strengthen outlines on bright finishes.
+- Keep 180 model files across 18 sets identical to 1.4.0. Keep the original 41 preset IDs, face values and physics shapes.
+- Verify all 410 model hashes against the release lock.
+
+See the [complete list of changes by set](docs/APPEARANCE.md).
+
 ## 1.4.0
 
-- Add matching D2, heads/tails coin and Fate dice to every style: 410 models across 41 ten-die sets.
+- Add matching D2, heads/tails coin and Fate dice to every style, bringing the collection to 410 models across 41 ten-die sets.
 - Refine 28 styles with natural material grain, spatial pigment and physical inclusions.
 - Keep the openwork font and improve its contrast with ivory caps and dark letter sides/back caps.
 - Rebuild Molten Obsidian with raised rough crust and continuous irregular hot fissures.

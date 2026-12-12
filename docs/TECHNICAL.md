@@ -1,3 +1,5 @@
+> For current models, use [the 1.5.0 rebuild guide](REBUILD.md). The earlier generation commands below belong to previous versions.
+
 # Authoring and tests
 
 Blender 4.3+, Python/Pillow/NumPy and Node 24 author these assets. Run npm test for model, face-value, symmetry, registration and preservation checks. The subset of original model inputs required by tools/build_refinements.py is bundled under tools/baselines; tools/make_refinement_art.py regenerates its authored maps. Earlier builders author the original models; do not run them unscoped over retained designs when reproducing the refined collection.

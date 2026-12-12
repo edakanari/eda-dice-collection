@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "upstreamVersion": "6.4.6",
   "source": "actual DiceModels.d20 and unmodified PhysicsWorker.getDiceValue",
   "methodSha256": "8d521681367d4534027d5dca845da593f888231ccb0539683bc213a8d51bb643",

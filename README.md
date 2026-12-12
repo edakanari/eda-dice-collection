@@ -1,45 +1,37 @@
 # Eda’s Dice Collection
 
-41 custom ten-die sets for **Foundry VTT 14** and **Dice So Nice! 6.4.5/6.4.6**.
+**41 ten-die sets for Foundry VTT 14 and Dice So Nice!** Choose a finish from stained glass, opalite, galaxies, carved wood, clockwork and more. Each set includes a D2, heads/tails coin, D4, D6, Fate die, D8, D10, D12, D20 and percentile die.
 
-![Eda’s Dice Collection](collection-preview.png)
+[Browse all 41 styles](STYLE-GUIDE.md) · [Download the offline gallery](https://github.com/edakanari/eda-dice-collection/releases/download/v1.5.0/eda-dice-review-v1.5.0.html) · [See the D2, coin and Fate dice](auxiliary-preview.jpg)
 
-## Install
+![D20s from all 41 styles in Eda’s Dice Collection](collection-preview.png)
 
-1. In Foundry Setup, open **Add-on Modules → Install Module**.
-2. Paste this into **Manifest URL** and select **Install**:
+## Install or update
 
-   ```text
-   https://github.com/edakanari/eda-dice-collection/releases/latest/download/module.json
-   ```
+In **Foundry Setup → Add-on Modules → Install Module**, paste the following into **Manifest URL** and select **Install**.
 
-3. In your world, enable **Dice So Nice!** and **Eda’s Dice Collection**, then reload.
-4. Open **3D Dice Settings → Appearance → Dice Presets (Faces)** and choose an **Eda — …** style.
+```text
+https://github.com/edakanari/eda-dice-collection/releases/latest/download/module.json
+```
 
-On The Forge, install through its module installer using the same manifest URL, or import the release install ZIP. Download the versioned **eda-dice-collection-v1.4.0.zip** asset for manual installation. The automatic GitHub source archives are not install packages.
+Enable **Dice So Nice!** and **Eda’s Dice Collection** in your world, then reload. In **3D Dice Settings → Appearance → Dice Presets (Faces)** choose a style beginning with **Eda —**.
 
-## Collection
+For an existing installation, use **Check Updates** in Add-on Modules and reload the world. The module ID and preset IDs stay the same. Dice So Nice! 6.4.5 is the minimum version. The offline integration checks use 6.4.6.
 
-Every style includes **D2, heads/tails coin, D4, D6, Fate (+ / blank / −), D8, D10, D12, D20 and D100: 410 models**. Styles include rose-gold dragon scales, galaxies, woodland resin, rainbow opalite, openwork metal, clockwork, runic crystal, porcelain, stone, wood, miniature gardens and arcane finishes. See [the numbered style guide](STYLE-GUIDE.md).
+[Installation and troubleshooting](INSTALLATION.md) · [Manual install ZIP](https://github.com/edakanari/eda-dice-collection/releases/download/v1.5.0/eda-dice-collection-v1.5.0.zip)
 
-The two cheeky D20s put FUCK YOU on the real 20 face and FUCK ME on the opposite real 1 face. Other results keep the normal face mapping. The module adds appearance and custom rune colliders; Foundry and Dice So Nice determine roll results.
+## What changed in 1.5.0
 
-## Version 1.4.0
+All ten models in **23 sets** have new artwork or finishes. Look for separate pink and blue clouds in Cotton Candy Clouds, rainbow lettering on Rainbow Opalite, pointed windows in Midnight Cathedral and glowing seams under dark rock in Molten Obsidian. Emberfrost Sigil’s sun and pentagram are visible again.
 
-Every style now includes a matching D2, heads/tails coin and Fate die: **41 styles, ten dice each, 410 models**.
+**18 sets** keep all ten model files from 1.4.0, including the openwork pair, Runes of Opal and Feywild Bloom. The original numbers remain in the [style guide](STYLE-GUIDE.md), with 19 and 20 retired.
 
-The appearance review refines 28 styles with billowing resin pigment, folded reflective foil, curved petals, miniature gardens, continuous mineral grain and other physical details. Openwork dice retain their font with contrasting ivory caps and dark letter edges. Molten Obsidian has rough raised crust over irregular glowing fissures.
+**Explicit lettering** appears on two D20s only. Midnight Cheeky (05) and Feywild Bloom (43) show “FUCK YOU” on the natural 20 and “FUCK ME” on the opposite natural 1. Choose Midnight Galaxy (04) for the matching galaxy finish with ordinary numbers.
 
-The other 13 styles retain all 91 original models exactly. Feywild Bloom remains extra 43, with its approved original models and lettering intact. Original concept numbers remain stable; retired slots 19/20 remain omitted. Preset IDs and module ID `eda-dragon-scale-dice` stay stable.
-
-[Read the complete 41-style review](docs/ORGANIC-REVIEW.md) · [Preview the added dice](auxiliary-preview.jpg) · [Download the visual review](https://github.com/edakanari/eda-dice-collection/releases/download/v1.4.0/eda-dice-review-v1.4.0.html)
-
-**564 automated checks pass. All 410 GLBs validate with zero errors/warnings.** All 410 added face orientations match the actual upstream result reader. Both cheeky D20s pass all 20 orientation checks, with the actual 1 and 20 opposite each other. The models load through the released Dice So Nice 6.4.6 loader and material callbacks.
-
-Actual-model previews use Blender Cycles. A live Foundry/Forge scene, GPU shader compilation, multiplayer and dynamic physical throws have not been tested. Reflective foil, iridescence, glass and glow vary with the live renderer, lighting and angle.
+[All appearance changes](docs/APPEARANCE.md) · [Validation and limits](docs/VALIDATION.md) · [Changelog](CHANGELOG.md)
 
 ## Source and licence
 
-The **eda-dice-collection-source-v1.4.0.zip** release asset contains corresponding source, Blender generators, fonts/licences, authored maps, model inputs, tests and the local interactive viewer. To use the viewer, extract the source, run `python3 -m http.server 8000` from its folder, and open `http://localhost:8000/previews/`.
+The [full source ZIP](https://github.com/edakanari/eda-dice-collection/releases/download/v1.5.0/eda-dice-collection-source-v1.5.0.zip) includes the models, authoring tools, input files and tests. Use the release ZIPs for the complete assets. The automatic GitHub source archives contain the repository snapshot.
 
-Source is **AGPL-3.0-or-later**; see [LICENSE.md](LICENSE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Concept reference sheets and private review documents are not part of the published package.
+The project uses [AGPL-3.0-or-later](LICENSE.md). See the [third-party notices](THIRD_PARTY_NOTICES.md) for library and font licences.

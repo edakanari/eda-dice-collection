@@ -1,27 +1,33 @@
-# Rebuilding the organic pass
+# Rebuild the 1.5.0 models
 
-The corresponding source ZIP includes the ready models, authoring code, model inputs, fonts and licences. Install Python 3 with NumPy/Pillow and Blender 4.3 or later. Use the project root as the working directory.
+Start with the [full 1.5.0 source archive](https://github.com/edakanari/eda-dice-collection/releases/download/v1.5.0/eda-dice-collection-source-v1.5.0.zip). Extract it into a fresh directory and run the commands from the folder containing `module.json`. The build overwrites model files for the 23 revised sets, so keep your own edits in a separate copy.
 
-```sh
-python3 -m pip install numpy pillow
-blender -b -P tools/make_auxiliary_glyphs.py
-python3 tools/build_organic.py
-python3 tools/refine_playability.py
-python3 tools/finalize_organic.py
-npm test
-```
-
-`build_organic.py --styles key,key` can regenerate selected styles. The generators read the immutable bundled v1.3.0 installer, retaining ordinary face numbering and colliders. `finalize_organic.py` adds portable tangent frames, refreshes all 123 matching auxiliary dice, reapplies openwork contrast and verifies the native model preservation contract.
-
-The 13 preserved original styles and Feywild Bloom’s lock are deliberate. Changing one requires updating its approved baseline intentionally. The older generators are retained as source history; running them over the whole collection would overwrite later approved refinements.
-
-Actual-model rendering:
+The release uses Python 3.12, Node.js 24 and npm. Install the Python dependencies in a virtual environment.
 
 ```sh
-blender -b -t 6 -P tools/render_models.py -- --styles key --samples 24 --size 1200
-blender -b -t 6 -P tools/render_models.py -- --full-set --samples 16 --size 1600
-python3 tools/make_collection_review.py
-python3 tools/package.py
+python3 -m pip install numpy==2.3.5 Pillow==13.0.0 scipy==1.17.0
 ```
 
-The previews show exported geometry through Blender Cycles. Optical differences between Cycles and Dice So Nice remain possible. Full runtime integration requires the separately obtained tagged Dice So Nice 6.4.6 source and release API; GLB validation requires the Khronos glTF validator. These dependencies are not bundled into the Foundry runtime package.
+## Reproduce and verify
+
+Run these commands on Linux to build the same models and check their hashes.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 tools/fit_concepts.py
+python3 tools/check_study.py
+python3 tools/verify_lock.py
+node --test tests/*.test.mjs
+npm run package
+```
+
+The source archive includes the 1.4.0 input at `tools/baselines/appearance-inputs-v1.4.0.zip`, the earlier volcanic model inputs in `tools/baselines/organic-inputs-v1.3.0.zip`, and the auxiliary letter shapes at `build/auxiliary/glyphs.json`. The bundled Three.js files support the offline tests. The installer and source archives go into `dist/`.
+
+- `fit_concepts.py` builds the seven standard dice for each revised set, then derives its D2, coin and Fate die from the D6 materials. It leaves the other 18 sets intact.
+- `check_study.py` compares the model files against 1.4.0, checks the set selection and face metadata, and writes `docs/appearance-review.json`.
+- `verify_lock.py` checks model hashes against the approved 1.5.0 release. A deliberate model edit will produce a mismatch.
+
+For a smaller rebuild, use `python3 tools/fit_concepts.py --styles cotton,obsidian`. Add `--d20-only` to build only the D20s. The older model generators remain available for earlier versions. Running those over the current models can overwrite 1.5.0 changes.
+
+## Developer checks
+
+The additional integration checks use separate Dice So Nice! 6.4.6 source and release files. The validator requires the Khronos glTF Validator package. See [validation](VALIDATION.md) for coverage and limitations.
