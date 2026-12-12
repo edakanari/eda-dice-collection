@@ -1,0 +1,795 @@
+{
+  "date": "2026-12-11",
+  "source_version": "1.2.4",
+  "target_version": "1.3.0",
+  "first": 17,
+  "numbering": "Original 01–43 design slots retained; 19/20 removed without renumbering.",
+  "styles": [
+    {
+      "number": 1,
+      "key": "dragon",
+      "name": "Iridescent Dragon Scale",
+      "action": "keep",
+      "catalog_before": {
+        "key": "dragon",
+        "id": "eda-dragon-scale",
+        "name": "Iridescent Dragon Scale",
+        "family": "dragon",
+        "ink": "#d2a080",
+        "bodyA": "#083aa0",
+        "bodyB": "#bc2297",
+        "description": "Raised rose-gold frame, beaded border, sculpted scales and spectral metal."
+      }
+    },
+    {
+      "number": 2,
+      "key": "aurora",
+      "name": "Aurora Prism",
+      "action": "refine",
+      "catalog_before": {
+        "key": "aurora",
+        "id": "eda-aurora-prism",
+        "name": "Aurora Prism",
+        "family": "foil",
+        "ink": "#e2e8ed",
+        "bodyA": "#58d6ff",
+        "bodyB": "#ffa3e6",
+        "coreA": "#a4e5ff",
+        "coreB": "#ffbee9",
+        "description": "Clear cyan-and-pink resin with floating holographic foil and silver numerals."
+      }
+    },
+    {
+      "number": 3,
+      "key": "amethyst",
+      "name": "Amethyst Stardust",
+      "action": "keep",
+      "catalog_before": {
+        "key": "amethyst",
+        "id": "eda-amethyst-stardust",
+        "name": "Amethyst Stardust",
+        "family": "core",
+        "ink": "#12101c",
+        "bodyA": "#c5a4ed",
+        "bodyB": "#8253b8",
+        "coreA": "#cda7f1",
+        "coreB": "#7151bf",
+        "description": "Violet crystal resin around pointed amethyst clusters, visible lilac-and-white mineral banding, fine stardust and black numerals.",
+        "design": "amethyst-mineral"
+      }
+    },
+    {
+      "number": 4,
+      "key": "midnight",
+      "name": "Midnight Galaxy",
+      "action": "refine",
+      "catalog_before": {
+        "key": "midnight",
+        "id": "eda-midnight-galaxy",
+        "name": "Midnight Galaxy",
+        "family": "core",
+        "ink": "#dce5ec",
+        "bodyA": "#4aaad0",
+        "bodyB": "#376cb2",
+        "coreA": "#afc7ec",
+        "coreB": "#7247b5",
+        "description": "Deep blue crystal, a silver-blue and purple galaxy core, silver numerals."
+      }
+    },
+    {
+      "number": 5,
+      "key": "midnight-cheeky",
+      "name": "Midnight Cheeky",
+      "action": "refine",
+      "catalog_before": {
+        "key": "midnight-cheeky",
+        "id": "eda-midnight-cheeky-classic",
+        "name": "Midnight Cheeky",
+        "family": "core",
+        "ink": "#dce5ec",
+        "bodyA": "#4aaad0",
+        "bodyB": "#376cb2",
+        "coreA": "#afc7ec",
+        "coreB": "#7247b5",
+        "rude": true,
+        "description": "Original navy Midnight Galaxy cheeky variant: FUCK YOU on 20 and FUCK ME on 1. Restored for comparison with concept 05.",
+        "classicLettering": true
+      }
+    },
+    {
+      "number": 6,
+      "key": "moon",
+      "name": "Moonlit Galaxy",
+      "action": "refine",
+      "catalog_before": {
+        "key": "moon",
+        "id": "eda-moonlit-galaxy",
+        "name": "Moonlit Galaxy",
+        "family": "core",
+        "ink": "#e0e9ed",
+        "bodyA": "#86c6dd",
+        "bodyB": "#92b6db",
+        "coreA": "#e2e3f0",
+        "coreB": "#8b79b9",
+        "icon": "moon",
+        "description": "Pale storm-blue crystal, pearlescent galaxy core and a silver crescent on 20."
+      }
+    },
+    {
+      "number": 7,
+      "key": "honey",
+      "name": "Honeybee",
+      "action": "refine",
+      "catalog_before": {
+        "key": "honey",
+        "id": "eda-honeybee",
+        "name": "Honeybee",
+        "family": "core",
+        "ink": "#151009",
+        "bodyA": "#ffca36",
+        "bodyB": "#ed9b1d",
+        "coreA": "#ffd94f",
+        "coreB": "#dc9b1b",
+        "icon": "bee",
+        "description": "Honey-amber resin and sparkling liquid-style core with black bee emblem."
+      }
+    },
+    {
+      "number": 8,
+      "key": "grove",
+      "name": "Enchanted Grove",
+      "action": "refine",
+      "catalog_before": {
+        "key": "grove",
+        "id": "eda-enchanted-grove",
+        "name": "Enchanted Grove",
+        "family": "core",
+        "ink": "#e5e4ed",
+        "bodyA": "#b4a0e0",
+        "bodyB": "#9d83ca",
+        "coreA": "#d6bcf1",
+        "coreB": "#9b78cc",
+        "decoration": "grove",
+        "description": "Purple resin with black fairy, mushroom and woodland silhouettes; silver numerals."
+      }
+    },
+    {
+      "number": 9,
+      "key": "tide",
+      "name": "Cancer Tide",
+      "action": "refine",
+      "catalog_before": {
+        "key": "tide",
+        "id": "eda-cancer-tide",
+        "name": "Cancer Tide",
+        "family": "core",
+        "ink": "#f0bd4c",
+        "bodyA": "#f5c1d9",
+        "bodyB": "#e7a8cc",
+        "coreA": "#53d5f4",
+        "coreB": "#21afd2",
+        "icon": "crab",
+        "description": "Rose-clear shell, turquoise glitter core and gold crab emblem on 20."
+      }
+    },
+    {
+      "number": 10,
+      "key": "sakura",
+      "name": "Cherry Blossom",
+      "action": "refine",
+      "catalog_before": {
+        "key": "sakura",
+        "id": "eda-cherry-blossom",
+        "name": "Cherry Blossom",
+        "family": "core",
+        "ink": "#d62c82",
+        "bodyA": "#ffe1ea",
+        "bodyB": "#f6bed3",
+        "coreA": "#ffd7e5",
+        "coreB": "#e9a7c2",
+        "decoration": "sakura",
+        "description": "Clear blush resin, pink core, cream-and-pink cherry flowers and fuchsia numerals."
+      }
+    },
+    {
+      "number": 11,
+      "key": "familiar",
+      "name": "Witch's Familiar",
+      "action": "refine",
+      "catalog_before": {
+        "key": "familiar",
+        "id": "eda-witch-familiar",
+        "name": "Witch's Familiar",
+        "family": "core",
+        "ink": "#e5e4ed",
+        "bodyA": "#b6a4df",
+        "bodyB": "#9780c5",
+        "coreA": "#cfb4eb",
+        "coreB": "#9877bf",
+        "decoration": "cat",
+        "description": "Purple crystal, dark cats and curling branches with silver numerals."
+      }
+    },
+    {
+      "number": 12,
+      "key": "lagoon",
+      "name": "Gilded Lagoon",
+      "action": "keep",
+      "catalog_before": {
+        "key": "lagoon",
+        "id": "eda-gilded-lagoon",
+        "name": "Gilded Lagoon",
+        "family": "core",
+        "ink": "#e76b9c",
+        "bodyA": "#46c9c4",
+        "bodyB": "#359a98",
+        "coreA": "#6fd7d4",
+        "coreB": "#1695a0",
+        "leaf": true,
+        "description": "Teal resin, rose-pink numerals and irregular metallic gold-leaf inclusions."
+      }
+    },
+    {
+      "number": 13,
+      "key": "emberfrost",
+      "name": "Emberfrost Sigil",
+      "action": "refine",
+      "catalog_before": {
+        "key": "emberfrost",
+        "id": "eda-emberfrost-sigil",
+        "name": "Emberfrost Sigil",
+        "family": "core",
+        "ink": "#171420",
+        "bodyA": "#47ceeb",
+        "bodyB": "#ff5b35",
+        "coreA": "#d4f4fb",
+        "coreB": "#b6d5f1",
+        "icon": "sigil",
+        "description": "A blue-and-red split shell, icy glitter core and black sun/pentagram emblem on 20."
+      }
+    },
+    {
+      "number": 14,
+      "key": "opal",
+      "name": "Rainbow Opalite",
+      "action": "refine",
+      "catalog_before": {
+        "key": "opal",
+        "id": "eda-opal",
+        "name": "Rainbow Opalite",
+        "family": "artisan",
+        "design": "opal",
+        "ink": "#d7d9e5",
+        "bodyA": "#f5f0e2",
+        "bodyB": "#a8dbf1",
+        "description": "Lustrous translucent opalite with broad pastel rainbow colour, a glossy pearl clearcoat and mirrored rainbow numerals.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 15,
+      "key": "icefoil",
+      "name": "Arctic Confetti",
+      "action": "refine",
+      "catalog_before": {
+        "key": "icefoil",
+        "id": "eda-icefoil",
+        "name": "Arctic Confetti",
+        "family": "artisan",
+        "design": "foil",
+        "ink": "#dceaf0",
+        "bodyA": "#b7e8f3",
+        "bodyB": "#439ec9",
+        "description": "Clear ice-blue resin with silver, pink and violet foil inclusions.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 16,
+      "key": "twilight",
+      "name": "Twilight Crystal",
+      "action": "refine",
+      "catalog_before": {
+        "key": "twilight",
+        "id": "eda-twilight",
+        "name": "Twilight Crystal",
+        "family": "artisan",
+        "design": "glitter",
+        "ink": "#d0d9eb",
+        "bodyA": "#a8cce9",
+        "bodyB": "#b39bd9",
+        "description": "Transparent aqua and lilac crystal with fine silver glitter and subtle numbers.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 17,
+      "key": "cotton",
+      "name": "Cotton Candy Clouds",
+      "action": "refine",
+      "catalog_before": {
+        "key": "cotton",
+        "id": "eda-cotton",
+        "name": "Cotton Candy Clouds",
+        "family": "artisan",
+        "design": "cloud",
+        "ink": "#ec8fae",
+        "bodyA": "#a1e4f4",
+        "bodyB": "#cbb0e8",
+        "description": "Swirled cyan, lilac and pearl clouds with rose-pink numbers.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 18,
+      "key": "gear-gold",
+      "name": "Clockwork — Antique Gold",
+      "action": "keep",
+      "catalog_before": {
+        "key": "gear-gold",
+        "id": "eda-gear-gold",
+        "name": "Clockwork — Antique Gold",
+        "family": "artisan",
+        "design": "gear",
+        "ink": "#e7c069",
+        "bodyA": "#6b4d28",
+        "bodyB": "#3b3026",
+        "description": "Raised cogwork and rivets in antique gold over dark recessed metal.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 19,
+      "key": "gear-blood",
+      "name": "Clockwork — Silver and Crimson",
+      "action": "remove",
+      "catalog_before": {
+        "key": "gear-blood",
+        "id": "eda-gear-blood",
+        "name": "Clockwork — Silver and Crimson",
+        "family": "artisan",
+        "design": "gear",
+        "ink": "#e1e5ed",
+        "bodyA": "#737984",
+        "bodyB": "#b51f3c",
+        "description": "Silver cogwork with scattered crimson enamel over blackened metal.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 20,
+      "key": "gear-black",
+      "name": "Clockwork — Black and Gold",
+      "action": "remove",
+      "catalog_before": {
+        "key": "gear-black",
+        "id": "eda-gear-black",
+        "name": "Clockwork — Black and Gold",
+        "family": "artisan",
+        "design": "gear",
+        "ink": "#efc73d",
+        "bodyA": "#292833",
+        "bodyB": "#111219",
+        "description": "Blackened steel cogs, gold numerals and fine mechanical relief.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 21,
+      "key": "gear-prism",
+      "name": "Clockwork — Violet Prism",
+      "action": "keep",
+      "catalog_before": {
+        "key": "gear-prism",
+        "id": "eda-gear-prism",
+        "name": "Clockwork — Violet Prism",
+        "family": "artisan",
+        "design": "gear",
+        "ink": "#93d9ef",
+        "bodyA": "#785895",
+        "bodyB": "#344a81",
+        "description": "Violet and teal spectral metal with raised cogwork.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 22,
+      "key": "hollow-gold",
+      "name": "Openwork — Antique Gold",
+      "action": "keep",
+      "catalog_before": {
+        "key": "hollow-gold",
+        "id": "eda-hollow-gold",
+        "name": "Openwork — Antique Gold",
+        "family": "artisan",
+        "design": "hollow",
+        "ink": "#dfbf78",
+        "bodyA": "#ba8b44",
+        "bodyB": "#514229",
+        "description": "A genuinely hollow gold framework with cogs, open faces and raised numbers.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 23,
+      "key": "hollow-copper",
+      "name": "Openwork — Rose Copper",
+      "action": "keep",
+      "catalog_before": {
+        "key": "hollow-copper",
+        "id": "eda-hollow-copper",
+        "name": "Openwork — Rose Copper",
+        "family": "artisan",
+        "design": "hollow",
+        "ink": "#edb296",
+        "bodyA": "#b66d54",
+        "bodyB": "#4d3338",
+        "description": "A hollow rose-copper cage with cog rings and fine metal spokes.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 24,
+      "key": "astral",
+      "name": "Astral Reverie",
+      "action": "keep",
+      "catalog_before": {
+        "key": "astral",
+        "id": "eda-astral",
+        "name": "Astral Reverie",
+        "family": "artisan",
+        "design": "astral",
+        "ink": "#48d6e9",
+        "bodyA": "#754495",
+        "bodyB": "#2b3978",
+        "description": "Purple cosmic resin, warm foil, moons and turquoise numerals.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 25,
+      "key": "runic",
+      "name": "Runes of Opal",
+      "action": "keep",
+      "catalog_before": {
+        "key": "runic",
+        "id": "eda-runic",
+        "name": "Runes of Opal",
+        "family": "artisan",
+        "design": "runic",
+        "ink": "#b97c4b",
+        "bodyA": "#dff0f7",
+        "bodyB": "#9dcde8",
+        "description": "Long crystal dice with opalite sheen, copper runic rings and a compass on 20.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 26,
+      "key": "fracture",
+      "name": "Shattered Moonsteel",
+      "action": "refine",
+      "catalog_before": {
+        "key": "fracture",
+        "id": "eda-fracture",
+        "name": "Shattered Moonsteel",
+        "family": "artisan",
+        "design": "fracture",
+        "ink": "#b7d8e5",
+        "bodyA": "#a8afb9",
+        "bodyB": "#292d37",
+        "description": "Brushed silver plates split by irregular iridescent seams.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 27,
+      "key": "cathedral",
+      "name": "Midnight Cathedral",
+      "action": "refine",
+      "catalog_before": {
+        "key": "cathedral",
+        "id": "eda-cathedral",
+        "name": "Midnight Cathedral",
+        "family": "artisan",
+        "design": "cathedral",
+        "ink": "#eee1f5",
+        "bodyA": "#382052",
+        "bodyB": "#187c8c",
+        "description": "Deep violet and teal Gothic glass, pointed lancet windows, sculpted dark lead tracery, quatrefoils and pale silver numerals.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 28,
+      "key": "mosaic",
+      "name": "Aurora Mosaic",
+      "action": "keep",
+      "catalog_before": {
+        "key": "mosaic",
+        "id": "eda-mosaic",
+        "name": "Aurora Mosaic",
+        "family": "artisan",
+        "design": "mosaic",
+        "ink": "#dce2f4",
+        "bodyA": "#894fae",
+        "bodyB": "#27a1be",
+        "description": "Angular cyan, violet and magenta glass panes divided by fine dark leading.",
+        "source": "reference"
+      }
+    },
+    {
+      "number": 29,
+      "key": "rosequartz",
+      "name": "Rose Quartz Geode",
+      "action": "keep",
+      "catalog_before": {
+        "key": "rosequartz",
+        "id": "eda-rosequartz",
+        "name": "Rose Quartz Geode",
+        "family": "artisan",
+        "design": "quartz",
+        "ink": "#cfab73",
+        "bodyA": "#edbecb",
+        "bodyB": "#a466a2",
+        "description": "Veined rose quartz with a halo of tiny faceted crystals and pale gold numbers.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 30,
+      "key": "malachite",
+      "name": "Malachite Crown",
+      "action": "refine",
+      "catalog_before": {
+        "key": "malachite",
+        "id": "eda-malachite",
+        "name": "Malachite Crown",
+        "family": "artisan",
+        "design": "malachite",
+        "ink": "#e6c36b",
+        "bodyA": "#147657",
+        "bodyB": "#073c31",
+        "description": "Deep green banded stone with polished golden numerals and fine edge inlay.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 31,
+      "key": "elderwood",
+      "name": "Elderwood Carving",
+      "action": "refine",
+      "catalog_before": {
+        "key": "elderwood",
+        "id": "eda-elderwood",
+        "name": "Elderwood Carving",
+        "family": "artisan",
+        "design": "wood",
+        "ink": "#ead1a2",
+        "bodyA": "#80523c",
+        "bodyB": "#38271f",
+        "description": "Warm carved walnut grain, knot rings and cream numerals.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 32,
+      "key": "ivory",
+      "name": "Ivory Relic",
+      "action": "refine",
+      "catalog_before": {
+        "key": "ivory",
+        "id": "eda-ivory",
+        "name": "Ivory Relic",
+        "family": "artisan",
+        "design": "bone",
+        "ink": "#58402e",
+        "bodyA": "#e6d5b4",
+        "bodyB": "#b6a383",
+        "description": "Aged ivory, fine pores and hairline fissures with sepia numbers and relic marks.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 33,
+      "key": "willow",
+      "name": "Willow Porcelain",
+      "action": "keep",
+      "catalog_before": {
+        "key": "willow",
+        "id": "eda-willow",
+        "name": "Willow Porcelain",
+        "family": "artisan",
+        "design": "porcelain",
+        "ink": "#254c8b",
+        "bodyA": "#f4f4ec",
+        "bodyB": "#aec4df",
+        "description": "White glazed porcelain painted with blue botanical sprigs and a fine gold rim.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 34,
+      "key": "nocturne",
+      "name": "Nocturne Porcelain",
+      "action": "keep",
+      "catalog_before": {
+        "key": "nocturne",
+        "id": "eda-nocturne",
+        "name": "Nocturne Porcelain",
+        "family": "artisan",
+        "design": "porcelain",
+        "ink": "#e2c580",
+        "bodyA": "#132642",
+        "bodyB": "#405075",
+        "description": "Midnight-blue ceramic, pale painted flowers and antique-gold numerals.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 35,
+      "key": "roseglass",
+      "name": "Rose Reliquary",
+      "action": "keep",
+      "catalog_before": {
+        "key": "roseglass",
+        "id": "eda-roseglass",
+        "name": "Rose Reliquary",
+        "family": "artisan",
+        "design": "rose",
+        "ink": "#d7a1b6",
+        "bodyA": "#f7dce6",
+        "bodyB": "#eed0df",
+        "description": "Clear blush glass around a sculpted rose, stem and tiny leaves.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 36,
+      "key": "terrarium",
+      "name": "Enchanted Terrarium",
+      "action": "refine",
+      "catalog_before": {
+        "key": "terrarium",
+        "id": "eda-terrarium",
+        "name": "Enchanted Terrarium",
+        "family": "artisan",
+        "design": "terrarium",
+        "ink": "#e6d69d",
+        "bodyA": "#d0eadf",
+        "bodyB": "#80baac",
+        "description": "Clear forest glass enclosing moss, little mushrooms and amber spores.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 37,
+      "key": "stormglass",
+      "name": "Stormglass",
+      "action": "refine",
+      "catalog_before": {
+        "key": "stormglass",
+        "id": "eda-stormglass",
+        "name": "Stormglass",
+        "family": "artisan",
+        "design": "storm",
+        "ink": "#d7f4ff",
+        "bodyA": "#55528d",
+        "bodyB": "#213e79",
+        "description": "Blue-violet glass containing branching luminous lightning.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 38,
+      "key": "obsidian",
+      "name": "Molten Obsidian",
+      "action": "refine",
+      "catalog_before": {
+        "key": "obsidian",
+        "id": "eda-obsidian",
+        "name": "Molten Obsidian",
+        "family": "artisan",
+        "design": "lava",
+        "ink": "#ffd0a0",
+        "bodyA": "#252129",
+        "bodyB": "#0d101a",
+        "description": "Black volcanic stone with vivid orange molten fractures and ember numerals.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 39,
+      "key": "velvet",
+      "name": "Velvet Amethyst",
+      "action": "refine",
+      "catalog_before": {
+        "key": "velvet",
+        "id": "eda-velvet",
+        "name": "Velvet Amethyst",
+        "family": "artisan",
+        "design": "velvet",
+        "ink": "#e2bf73",
+        "bodyA": "#744b90",
+        "bodyB": "#382b54",
+        "description": "Soft matte purple with a velvet sheen and restrained gold typography.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 40,
+      "key": "moonsteel",
+      "name": "Brushed Moonsteel",
+      "action": "keep",
+      "catalog_before": {
+        "key": "moonsteel",
+        "id": "eda-moonsteel",
+        "name": "Brushed Moonsteel",
+        "family": "artisan",
+        "design": "steel",
+        "ink": "#202835",
+        "bodyA": "#d5dce4",
+        "bodyB": "#8794a5",
+        "description": "Clean brushed metal with blackened numerals and smoothly bevelled edges.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 41,
+      "key": "moonfire",
+      "name": "Moonfire Runes",
+      "action": "keep",
+      "catalog_before": {
+        "key": "moonfire",
+        "id": "eda-moonfire",
+        "name": "Moonfire Runes",
+        "family": "artisan",
+        "design": "luminous",
+        "ink": "#9cefff",
+        "bodyA": "#122737",
+        "bodyB": "#255167",
+        "description": "Dark blue stone with cyan luminous glyphs, crescent marks and glowing edge inlay.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 42,
+      "key": "spelllight",
+      "name": "Violet Spelllight",
+      "action": "keep",
+      "catalog_before": {
+        "key": "spelllight",
+        "id": "eda-spelllight",
+        "name": "Violet Spelllight",
+        "family": "artisan",
+        "design": "luminous",
+        "ink": "#ffb5eb",
+        "bodyA": "#30203f",
+        "bodyB": "#5a2e69",
+        "description": "Dark violet with magenta arcane geometry and softly luminous numbers.",
+        "source": "expansion"
+      }
+    },
+    {
+      "number": 43,
+      "key": "cheeky",
+      "name": "Feywild Bloom — Cheeky D20",
+      "action": "keep",
+      "catalog_before": {
+        "key": "cheeky",
+        "id": "eda-midnight-cheeky",
+        "name": "Feywild Bloom — Cheeky D20",
+        "family": "core",
+        "ink": "#edcbef",
+        "bodyA": "#52d4e9",
+        "bodyB": "#ff6acb",
+        "coreA": "#ff47b1",
+        "coreB": "#126bb8",
+        "rude": true,
+        "description": "Pink-and-aqua fairy resin, black woodland silhouettes and glitter; bold FUCK YOU on nat 20 and FUCK ME on nat 1 of the same D20.",
+        "decoration": "grove",
+        "design": "fairy-bloom"
+      }
+    }
+  ]
+}

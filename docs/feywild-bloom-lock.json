@@ -1,0 +1,33 @@
+{
+  "number": 43,
+  "catalog": {
+    "key": "cheeky",
+    "id": "eda-midnight-cheeky",
+    "name": "Feywild Bloom \u2014 Cheeky D20",
+    "family": "core",
+    "ink": "#edcbef",
+    "bodyA": "#52d4e9",
+    "bodyB": "#ff6acb",
+    "coreA": "#ff47b1",
+    "coreB": "#126bb8",
+    "rude": true,
+    "description": "Pink-and-aqua fairy resin, black woodland silhouettes and glitter; bold FUCK YOU on nat 20 and FUCK ME on nat 1 of the same D20.",
+    "decoration": "grove",
+    "design": "fairy-bloom"
+  },
+  "models": {
+    "models/cheeky/d4.glb": "d39552b28660332ae533a27014445609253be7c06475e873435d7eea6afa4037",
+    "models/cheeky/d6.glb": "507a9d6cbc6ced34e0b6060fb9d800358be2e5806cb30556bc31b0dea883cc57",
+    "models/cheeky/d8.glb": "dfdb83b86c1f1eaab3af9c826a158279492dd5dd361a648b40598b1896849104",
+    "models/cheeky/d10.glb": "429a8950cb597fe1e8ddf07feffe0ac37c64da8435af8c1ca170050a85a413dd",
+    "models/cheeky/d12.glb": "2ad31939c9d0f0a1bdd0c0c16fe9e20e8cb2665173faa02ccbd0894b21caad45",
+    "models/cheeky/d20.glb": "e46fc811f8bdb68dbe7b66a31f0dbd47612b70f8224b3c3fcf24b8c797288dc6",
+    "models/cheeky/d100.glb": "b699d511fbfffc51aaca1970c66e292bc40f31903b27abe8d5cf6672edf8c984"
+  },
+  "instruction": "User approved: leave Feywild Bloom alone as extra set 43.",
+  "approved_render_hashes": {
+    "previews/actual/cheeky-d20.png": "14ad4c90bdb3f557795fdc6c9978be093849046faed2bf6ed83a9067454ebc23",
+    "previews/actual/cheeky-d20-face1.png": "ec8789a701c78fc565a66c4820f5e9031eda04ef45feedd44afae9af827e5caa",
+    "previews/actual/cheeky-set.png": "8c1ab7526a9d3c7867da906471b883d97b1a206cedea897b9381323106505a74"
+  }
+}

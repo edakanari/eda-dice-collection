@@ -20,13 +20,13 @@ def light(name,location,power,scale):
 def setup():
  for ob in list(bpy.data.objects):bpy.data.objects.remove(ob,do_unlink=True)
  scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=samples;scene.cycles.max_bounces=12;scene.cycles.transmission_bounces=8;scene.cycles.use_denoising=False;scene.render.threads_mode='FIXED';scene.render.threads=6
- scene.render.resolution_x=size;scene.render.resolution_y=round(size*(.65 if full else 1));scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
+ scene.render.resolution_x=size;scene.render.resolution_y=round(size*(.65 if auxiliary else .52 if full else 1));scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.film_transparent=False
  scene.world.use_nodes=True;scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.025,.03,.045,1);scene.world.node_tree.nodes['Background'].inputs[1].default_value=.2
  scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast'
  light('Softbox',(3,-4,6),700,4);light('Fill',(-4,-1,3),300,3);light('Rim',(1,4,4),700,3)
  bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.02));ground=bpy.context.object
  m=bpy.data.materials.new('Backdrop');m.diffuse_color=(.0025,.003,.005,1);m.use_nodes=True;m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.0025,.003,.005,1);m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.68;ground.data.materials.append(m)
- bpy.ops.object.camera_add(location=(0,-10,8) if full else (0,-5,3));cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,.3 if full else .7))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=11.7 if full else 3.65;scene.camera=cam
+ bpy.ops.object.camera_add(location=(0,-10,8) if full else (0,-5,3));cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,1.1 if full and not auxiliary else .3 if full else .7))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=11.7 if full else 3.65;scene.camera=cam
  return scene
 for s in styles:
  if selected and s['key'] not in selected:continue
@@ -50,7 +50,7 @@ for s in styles:
   if kind=='d4' and not (s['key']=='runic'):parent.rotation_quaternion=bc(face['normal']).rotation_difference(Vector((0,0,-1)))
   bpy.context.view_layer.update();coords=[ob.matrix_world@Vector(c) for ob in loaded if ob.type=='MESH' for c in ob.bound_box];parent.location.z=-min(p.z for p in coords)+.015
   if full:
-   parent.location.x=(i%5-2)*2.45;parent.location.y=1.2 if i<5 else -1.4;scene.camera.data.ortho_scale=13.3
+   parent.location.x=(i%5-2)*2.45;parent.location.y=2.1 if i<5 else -2.1;scene.camera.data.ortho_scale=13.3
   if auxiliary:parent.location.x=(i-1)*2.6;parent.location.y=0;scene.camera.data.ortho_scale=8.4
   labels.append({'kind':kind,'x':parent.location.x,'y':parent.location.y})
   # A physically metallic surface needs no custom shader to retain its authored

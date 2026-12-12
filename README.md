@@ -16,7 +16,7 @@
 3. In your world, enable **Dice So Nice!** and **Eda’s Dice Collection**, then reload.
 4. Open **3D Dice Settings → Appearance → Dice Presets (Faces)** and choose an **Eda — …** style.
 
-On The Forge, install through its module installer using the same manifest URL, or import the release install ZIP. Download the versioned **eda-dice-collection-v1.3.1.zip** asset for manual installation. The automatic GitHub source archives are not install packages.
+On The Forge, install through its module installer using the same manifest URL, or import the release install ZIP. Download the versioned **eda-dice-collection-v1.4.0.zip** asset for manual installation. The automatic GitHub source archives are not install packages.
 
 ## Collection
 
@@ -24,18 +24,22 @@ Every style includes **D2, heads/tails coin, D4, D6, Fate (+ / blank / −), D8,
 
 The two cheeky D20s put FUCK YOU on the real 20 face and FUCK ME on the opposite real 1 face. Other results keep the normal face mapping. The module adds appearance and custom rune colliders; Foundry and Dice So Nice determine roll results.
 
-## Version 1.3.1
+## Version 1.4.0
 
-Added 123 matching D2, coin and Fate models across all 41 styles. All 287 models from 1.3.0 remain byte-for-byte unchanged.
+Every style now includes a matching D2, heads/tails coin and Fate die: **41 styles, ten dice each, 410 models**.
 
-[Preview the added dice for every style](auxiliary-preview.jpg).
+The appearance review refines 28 styles with billowing resin pigment, folded reflective foil, curved petals, miniature gardens, continuous mineral grain and other physical details. Openwork dice retain their font with contrasting ivory caps and dark letter edges. Molten Obsidian has rough raised crust over irregular glowing fissures.
 
-23 styles have concept-directed refinements; 18 retained styles are unchanged. Original review numbers remain stable and retired slots 19/20 are omitted. Feywild Bloom remains extra set 43. Existing retained preset IDs and module ID `eda-dragon-scale-dice` stay stable.
+The other 13 styles retain all 91 original models exactly. Feywild Bloom remains extra 43, with its approved original models and lettering intact. Original concept numbers remain stable; retired slots 19/20 remain omitted. Preset IDs and module ID `eda-dragon-scale-dice` stay stable.
 
-**531 automated checks pass. All 410 GLBs validate with zero errors/warnings and load through the checked Dice So Nice engine classes.** All 410 added face orientations also pass the actual upstream result-reader checks. The geometry-based 20/1 placement check passes all 20 orientations for both cheeky D20s. A live Foundry/Forge multiplayer world and dynamic physical throws have not been tested. Optical sparkle, glass depth and glow vary with renderer, lighting and angle.
+[Read the complete 41-style review](docs/ORGANIC-REVIEW.md) · [Preview the added dice](auxiliary-preview.jpg) · [Download the visual review](https://github.com/edakanari/eda-dice-collection/releases/download/v1.4.0/eda-dice-review-v1.4.0.html)
+
+**564 automated checks pass. All 410 GLBs validate with zero errors/warnings.** All 410 added face orientations match the actual upstream result reader. Both cheeky D20s pass all 20 orientation checks, with the actual 1 and 20 opposite each other. The models load through the released Dice So Nice 6.4.6 loader and material callbacks.
+
+Actual-model previews use Blender Cycles. A live Foundry/Forge scene, GPU shader compilation, multiplayer and dynamic physical throws have not been tested. Reflective foil, iridescence, glass and glow vary with the live renderer, lighting and angle.
 
 ## Source and licence
 
-The **eda-dice-collection-source-v1.3.1.zip** release asset contains corresponding source, Blender generators, fonts/licences, authored maps, model inputs, tests and the local interactive viewer. To use the viewer, extract the source, run `python3 -m http.server 8000` from its folder, and open `http://localhost:8000/previews/`.
+The **eda-dice-collection-source-v1.4.0.zip** release asset contains corresponding source, Blender generators, fonts/licences, authored maps, model inputs, tests and the local interactive viewer. To use the viewer, extract the source, run `python3 -m http.server 8000` from its folder, and open `http://localhost:8000/previews/`.
 
 Source is **AGPL-3.0-or-later**; see [LICENSE.md](LICENSE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Concept reference sheets and private review documents are not part of the published package.

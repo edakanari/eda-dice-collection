@@ -1,7 +1,11 @@
 # Validation
 
-531 automated checks pass. All 410 active GLBs have zero Khronos validation errors/warnings and load through the actual checked Dice So Nice 6.4.6 engine classes and released public API. The Foundry shell/hook bus is stubbed; GPU shader compilation, a licensed live Foundry/Forge multiplayer world and dynamic physical throws were not tested.
+Version 1.4.0 includes 41 styles, ten types per style and 410 GLBs.
 
-All 18 retained designs preserve their model files and catalogue appearance dictionaries. Both cheeky D20s pass actual 20/1 face-plane checks, opposite-normal checks, ordinary numeral geometry comparison and the unmodified worker’s result-reading method in all 20 orientations. Custom rune colliders pass convexity, rotational-symmetry and value-alignment checks. Detailed machine-readable evidence is included in the corresponding source archive.
+564 automated checks pass. All models pass Khronos validation with zero errors and warnings. The actual Dice So Nice 6.4.6 loader and released public API load all 410 models and run their material and shader callbacks. The Foundry shell and hook bus are stubbed; these checks do not run a live Foundry/Forge scene, GPU shader compilation, multiplayer or dynamic physical throws.
 
-Version 1.3.1 adds 123 models. Their authored materials and embedded artwork match their approved D6. The native result reader, using actual cannon-es collider normals and Dice So Nice’s Coin/Fate value mapping, checks all 410 new face orientations. Every one of the original 287 model hashes is unchanged.
+The native worker’s result reader checks all 410 added face orientations, using cannon-es collider normals and Dice So Nice’s Coin/Fate mappings. The crystal Fate die retains the elongated rune D6 collider. Both cheeky D20s pass actual 20/1 face-plane checks, opposite-normal checks and all 20 result-reader orientations. Their ordinary numbering and statements stay on their original faces.
+
+The full appearance review revises 196 original models across 28 styles. The other 91 models and their catalogue appearance dictionaries remain byte-for-byte identical to the public v1.3.0 installer. Feywild Bloom also preserves its three locked preview images. Every added D2, coin and Fate model copies the exact current D6 material table and embedded artwork for its own style.
+
+New checks cover contained three-dimensional inclusions, bounded draw calls, openwork cap/back contrast, separate lava and crust geometry, coin-plane glitter motion and preservation of authored optical settings. Detailed reports and original model hashes are included in the corresponding source archive.

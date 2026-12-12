@@ -1,11 +1,15 @@
 # Changelog
 
-## 1.3.1
+## 1.4.0
 
-- Add matching D2, heads/tails coins and Fate dice to every style: 41 ten-die sets and 410 models.
-- Keep all 287 previously approved models byte-for-byte unchanged.
-- Verify all 410 added face orientations against Dice So Nice 6.4.6 and cannon-es.
-- Extend the editable viewer to all ten dice types and update installation documentation.
+- Add matching D2, heads/tails coin and Fate dice to every style: 410 models across 41 ten-die sets.
+- Refine 28 styles with natural material grain, spatial pigment and physical inclusions.
+- Keep the openwork font and improve its contrast with ivory caps and dark letter sides/back caps.
+- Rebuild Molten Obsidian with raised rough crust and continuous irregular hot fissures.
+- Retain the other 91 original models, including all seven approved Feywild Bloom models.
+- Preserve actual opposite D20 20/1 placement and the existing wording and font.
+- Keep animated glitter inside the thin coin plane.
+- Supply actual-model previews of all 41 complete sets, a full appearance review and portable material tangent data.
 
 ## 1.3.0
 

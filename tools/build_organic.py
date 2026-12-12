@@ -144,6 +144,8 @@ def build(style,kind,baseline,metadata):
         output=[]
         for primitive in doc['meshes'][node['mesh']]['primitives']:
             attrs,indices=copy_geometry(doc,binary,primitive);mat_index=primitive['material']
+            if key in ['emberfrost','cotton','roseglass'] and writer.doc['materials'][mat_index]['name'].split('__')[0] in ['Eda_Ink','Eda_Emblem']:
+                writer.doc['materials'][mat_index]=material(writer.doc['materials'][mat_index]['name'],style['ink'],.38,.04)
             if node['name'].startswith(('Surface_','CrystalShell_')):
                 if atlas:
                     natural_material(writer,mat_index,style,recipe,atlas[0],atlas[1]);attrs,indices=apply_atlas(attrs,indices,atlas[2],atlas[3],atlas[4])
@@ -153,7 +155,7 @@ def build(style,kind,baseline,metadata):
                     colours=np.array(rgb('#62c5eb'))*(1-t[:,None])+np.array(rgb('#f36d42'))*t[:,None]
                     attrs['COLOR_0']=np.column_stack([.55+.45*colours,np.ones(len(t))])
             if recipe=='fracture' and node['name'].startswith('Numerals_'):
-                writer.doc['materials'][mat_index]=material(writer.doc['materials'][mat_index]['name'],'#172031',.42,.03)
+                writer.doc['materials'][mat_index]=material(writer.doc['materials'][mat_index]['name'],style['ink'],.38,.04)
             if recipe=='rose' and node['name'].startswith('PetalsOrCaps_'):
                 m=writer.doc['materials'][mat_index];m['pbrMetallicRoughness'].update(metallicFactor=0,roughnessFactor=.68);m.setdefault('extensions',{})['KHR_materials_sheen']={'sheenColorFactor':[.12,.04,.08],'sheenRoughnessFactor':.7};writer.doc['extensionsUsed']=sorted(set(writer.doc.get('extensionsUsed',[]))|{'KHR_materials_sheen'})
             if recipe=='rose' and node['name'].startswith(('PetalsOrCaps_','LivingLeaves_','Stems_')):

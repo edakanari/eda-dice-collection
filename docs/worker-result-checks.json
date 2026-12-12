@@ -1,0 +1,168 @@
+{
+  "upstreamVersion": "6.4.6",
+  "checkedFaces": 32,
+  "method": "unmodified PhysicsWorker.getDiceValue",
+  "physicalSimulationTested": false,
+  "results": [
+    {
+      "shape": "eda.crystal.d4",
+      "face": 0,
+      "result": 1
+    },
+    {
+      "shape": "eda.crystal.d4",
+      "face": 1,
+      "result": 2
+    },
+    {
+      "shape": "eda.crystal.d4",
+      "face": 2,
+      "result": 3
+    },
+    {
+      "shape": "eda.crystal.d4",
+      "face": 3,
+      "result": 4
+    },
+    {
+      "shape": "eda.crystal.d4",
+      "face": 4,
+      "result": 4
+    },
+    {
+      "shape": "eda.crystal.d4",
+      "face": 5,
+      "result": 3
+    },
+    {
+      "shape": "eda.crystal.d4",
+      "face": 6,
+      "result": 2
+    },
+    {
+      "shape": "eda.crystal.d4",
+      "face": 7,
+      "result": 1
+    },
+    {
+      "shape": "eda.crystal.d6",
+      "face": 0,
+      "result": 3
+    },
+    {
+      "shape": "eda.crystal.d6",
+      "face": 1,
+      "result": 5
+    },
+    {
+      "shape": "eda.crystal.d6",
+      "face": 2,
+      "result": 1
+    },
+    {
+      "shape": "eda.crystal.d6",
+      "face": 3,
+      "result": 6
+    },
+    {
+      "shape": "eda.crystal.d6",
+      "face": 4,
+      "result": 2
+    },
+    {
+      "shape": "eda.crystal.d6",
+      "face": 5,
+      "result": 4
+    },
+    {
+      "shape": "eda.crystal.d8",
+      "face": 0,
+      "result": 5
+    },
+    {
+      "shape": "eda.crystal.d8",
+      "face": 1,
+      "result": 3
+    },
+    {
+      "shape": "eda.crystal.d8",
+      "face": 2,
+      "result": 1
+    },
+    {
+      "shape": "eda.crystal.d8",
+      "face": 3,
+      "result": 7
+    },
+    {
+      "shape": "eda.crystal.d8",
+      "face": 4,
+      "result": 2
+    },
+    {
+      "shape": "eda.crystal.d8",
+      "face": 5,
+      "result": 8
+    },
+    {
+      "shape": "eda.crystal.d8",
+      "face": 6,
+      "result": 6
+    },
+    {
+      "shape": "eda.crystal.d8",
+      "face": 7,
+      "result": 4
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 0,
+      "result": 1
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 1,
+      "result": 2
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 2,
+      "result": 3
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 3,
+      "result": 4
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 4,
+      "result": 5
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 5,
+      "result": 6
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 6,
+      "result": 7
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 7,
+      "result": 8
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 8,
+      "result": 9
+    },
+    {
+      "shape": "eda.crystal.d10",
+      "face": 9,
+      "result": 10
+    }
+  ]
+}

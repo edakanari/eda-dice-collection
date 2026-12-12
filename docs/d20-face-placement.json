@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-11",
+  "upstreamVersion": "6.4.6",
+  "source": "actual DiceModels.d20 and unmodified PhysicsWorker.getDiceValue",
+  "methodSha256": "8d521681367d4534027d5dca845da593f888231ccb0539683bc213a8d51bb643",
+  "replacementFaceValues": [
+    1,
+    20
+  ],
+  "replacements": {
+    "1": "FUCK ME",
+    "20": "FUCK YOU"
+  },
+  "replacementVertices": {
+    "1": 2776,
+    "20": 6187
+  },
+  "ordinaryNumberGeometryUnchanged": true,
+  "style": "cheeky",
+  "opposite1And20": true,
+  "all20WorkerResultsMatch": true,
+  "noAddedBackgroundPanel": true,
+  "dynamicRollingTested": false,
+  "results": [
+    {
+      "faceValue": 10,
+      "result": 10
+    },
+    {
+      "faceValue": 17,
+      "result": 17
+    },
+    {
+      "faceValue": 3,
+      "result": 3
+    },
+    {
+      "faceValue": 16,
+      "result": 16
+    },
+    {
+      "faceValue": 8,
+      "result": 8
+    },
+    {
+      "faceValue": 7,
+      "result": 7
+    },
+    {
+      "faceValue": 12,
+      "result": 12
+    },
+    {
+      "faceValue": 20,
+      "result": 20
+    },
+    {
+      "faceValue": 6,
+      "result": 6
+    },
+    {
+      "faceValue": 19,
+      "result": 19
+    },
+    {
+      "faceValue": 5,
+      "result": 5
+    },
+    {
+      "faceValue": 18,
+      "result": 18
+    },
+    {
+      "faceValue": 4,
+      "result": 4
+    },
+    {
+      "faceValue": 11,
+      "result": 11
+    },
+    {
+      "faceValue": 13,
+      "result": 13
+    },
+    {
+      "faceValue": 15,
+      "result": 15
+    },
+    {
+      "faceValue": 2,
+      "result": 2
+    },
+    {
+      "faceValue": 14,
+      "result": 14
+    },
+    {
+      "faceValue": 9,
+      "result": 9
+    },
+    {
+      "faceValue": 1,
+      "result": 1
+    }
+  ]
+}

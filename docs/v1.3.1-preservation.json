@@ -1,0 +1,4 @@
+{
+  "deprecated": true,
+  "note": "This unreleased auxiliary-draft report is superseded by docs/v1.4.0-preservation.json. The current per-build input snapshot is docs/auxiliary-input-preservation.json."
+}

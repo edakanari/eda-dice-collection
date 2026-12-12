@@ -225,5 +225,5 @@ if __name__=='__main__':
         report[style['key']]={kind:build(style,kind) for kind in ['d2','dc','df']}
     assert all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==sha for p,sha in before.items())
     target.write_text(json.dumps(report,indent=2)+'\n')
-    (ROOT/'docs/v1.3.1-preservation.json').write_text(json.dumps({'preservedModels':len(before),'sha256':before},indent=2)+'\n')
-    print('All existing models preserved byte for byte.',flush=True)
+    (ROOT/'docs/auxiliary-input-preservation.json').write_text(json.dumps({'preservedInputModels':len(before),'sha256':before},indent=2)+'\n')
+    print('All input native models preserved byte for byte.',flush=True)

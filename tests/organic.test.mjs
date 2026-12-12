@@ -28,11 +28,13 @@ for(const s of COLLECTION.filter(s=>s.organicRevision))test(`${s.key}: spatial i
   assert.ok(j.meshes.flatMap(m=>m.primitives).length<=16,'draw calls stay bounded');
  }
 });
-test('openwork numbers have warm ivory caps, dark sides and metallic frames in all ten dice',()=>{
- for(const key of ['hollow-gold','hollow-copper'])for(const type of ['d2','dc','df',...types]){
-  const {j}=glb(key,type),ink=j.materials.find(m=>m.name.startsWith('Eda_Ink__')),shadow=j.materials.find(m=>m.name.startsWith('Eda_InkShadow__'));
+test('reflective openwork and fractured steel have contrasting caps and dark letter sides in all ten dice',()=>{
+ const proof=JSON.parse(fs.readFileSync(new URL('docs/v1.4.0-preservation.json',root)));assert.equal(Object.keys(proof.openworkGeometry).length,28);for(const row of Object.values(proof.openworkGeometry))assert.equal(row.before,row.after,'original font and cage geometry retained');
+ for(const key of ['hollow-gold','hollow-copper','fracture'])for(const type of ['d2','dc','df',...types]){
+  const {j}=glb(key,type),label=j.nodes.find(n=>/^(Numerals|AuxiliaryLabels)_/.test(n.name??'')),shadow=j.materials.find(m=>m.name.startsWith('Eda_InkShadow__'));
+  const ink=j.materials[j.meshes[label.mesh].primitives.find(p=>j.materials[p.material]!==shadow).material];
   assert.ok(ink.pbrMetallicRoughness.baseColorFactor.slice(0,3).every(x=>x>.75));assert.ok(shadow.pbrMetallicRoughness.baseColorFactor.slice(0,3).every(x=>x<.04));
-  assert.ok(j.materials.some(m=>m.name.startsWith('Eda_Accent__')&&m.pbrMetallicRoughness.metallicFactor>.7));
+  if(key!=='fracture')assert.ok(j.materials.some(m=>m.name.startsWith('Eda_Accent__')&&m.pbrMetallicRoughness.metallicFactor>.7));
   assert.ok(j.meshes.some(m=>/^(Numerals|AuxiliaryLabels)_/.test(m.name)&&m.primitives.some(p=>p.material===j.materials.indexOf(shadow))));
  }
 });

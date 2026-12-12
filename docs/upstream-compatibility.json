@@ -1,0 +1,51 @@
+{
+  "versions": [
+    "6.4.5",
+    "6.4.6"
+  ],
+  "source": "https://gitlab.com/riccisi/foundryvtt-dice-so-nice",
+  "files": [
+    {
+      "file": "DiceSystem.js",
+      "sha256_6.4.5": "bfd5236c326920e8e1ddb4719589a946abd2da97b45868e9be4369a74cb87ce4",
+      "sha256_6.4.6": "bfd5236c326920e8e1ddb4719589a946abd2da97b45868e9be4369a74cb87ce4",
+      "identical": true
+    },
+    {
+      "file": "engine/DiceFactory.js",
+      "sha256_6.4.5": "da5690202024dc0e15a5548437fc075092ce88f98e65ab17d432b99c933fe9f2",
+      "sha256_6.4.6": "da5690202024dc0e15a5548437fc075092ce88f98e65ab17d432b99c933fe9f2",
+      "identical": true
+    },
+    {
+      "file": "engine/DicePreset.js",
+      "sha256_6.4.5": "ce787c3acf46da957be1676c3d5c11bf982a877f3432774fa82f245e730853a2",
+      "sha256_6.4.6": "ce787c3acf46da957be1676c3d5c11bf982a877f3432774fa82f245e730853a2",
+      "identical": true
+    },
+    {
+      "file": "engine/DiceShapeLibrary.js",
+      "sha256_6.4.5": "4fdba332f4b6ff6c57576dcc173340ebc915fe218ba9047ef49e9da51a576e39",
+      "sha256_6.4.6": "4fdba332f4b6ff6c57576dcc173340ebc915fe218ba9047ef49e9da51a576e39",
+      "identical": true
+    },
+    {
+      "file": "engine/DiceModels.js",
+      "sha256_6.4.5": "689feab6c1c919e2be827b5b484f7179e02e896d79b1ada85a0ac958d48f62f9",
+      "sha256_6.4.6": "689feab6c1c919e2be827b5b484f7179e02e896d79b1ada85a0ac958d48f62f9",
+      "identical": true
+    },
+    {
+      "file": "engine/DiceDefaultPresets.js",
+      "sha256_6.4.5": "92d84eab8654a205c038bf1b57e12d7c36e6b66c9a4bfcc06afcad0cb804e4db",
+      "sha256_6.4.6": "92d84eab8654a205c038bf1b57e12d7c36e6b66c9a4bfcc06afcad0cb804e4db",
+      "identical": true
+    },
+    {
+      "file": "engine/ShaderUtils.js",
+      "sha256_6.4.5": "d35f4cccbc6420cadb7da8e6a19d36cc44c8e3ef38b6a9ae52a0179dcfb9bed1",
+      "sha256_6.4.6": "d35f4cccbc6420cadb7da8e6a19d36cc44c8e3ef38b6a9ae52a0179dcfb9bed1",
+      "identical": true
+    }
+  ]
+}
