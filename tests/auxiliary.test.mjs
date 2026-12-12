@@ -46,6 +46,11 @@ for(const style of COLLECTION)for(const type of ['d2','dc','df'])test(`${style.k
  assert.equal(node.extras.dieType,type);assert.equal(node.extras.style,style.key);assert.equal(node.children.length,doc.meshes.length);
  assert.ok(node.children.some(i=>doc.nodes[i].name===node.extras.glow));
  assert.ok(meta.triangles<100000);assert.ok(meta.materialsCopiedExactly);
+ for(const mesh of doc.meshes)for(const primitive of mesh.primitives){
+  const accessor=doc.accessors[primitive.attributes.POSITION],limit=type==='df'?175:125;
+  assert.ok(accessor.min.every(v=>v>=-limit)&&accessor.max.every(v=>v<=limit),'model fits the native hull scale');
+  if(type!=='df')assert.ok(accessor.min[2]>=-20&&accessor.max[2]<=20,'coin stays a thin disc');
+ }
  for(const image of doc.images??[])assert.ok(Number.isInteger(image.bufferView));
  const counts=new Map();for(const f of meta.faces)counts.set(f.label,(counts.get(f.label)??0)+1);
  if(type==='df')assert.deepEqual(counts,new Map([['+',2],['',2],['−',2]]));

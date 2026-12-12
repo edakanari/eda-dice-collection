@@ -28,6 +28,8 @@ The two cheeky D20s put FUCK YOU on the real 20 face and FUCK ME on the opposite
 
 Added 123 matching D2, coin and Fate models across all 41 styles. All 287 models from 1.3.0 remain byte-for-byte unchanged.
 
+[Preview the added dice for every style](auxiliary-preview.jpg).
+
 23 styles have concept-directed refinements; 18 retained styles are unchanged. Original review numbers remain stable and retired slots 19/20 are omitted. Feywild Bloom remains extra set 43. Existing retained preset IDs and module ID `eda-dragon-scale-dice` stay stable.
 
 **531 automated checks pass. All 410 GLBs validate with zero errors/warnings and load through the checked Dice So Nice engine classes.** All 410 added face orientations also pass the actual upstream result-reader checks. The geometry-based 20/1 placement check passes all 20 orientations for both cheeky D20s. A live Foundry/Forge multiplayer world and dynamic physical throws have not been tested. Optical sparkle, glass depth and glow vary with renderer, lighting and angle.

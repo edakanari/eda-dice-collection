@@ -117,9 +117,10 @@ class Writer:
         data=json.dumps(self.doc,separators=(',',':'),allow_nan=False).encode();data+=b' '*(-len(data)%4)
         path.write_bytes(struct.pack('<III',0x46546c67,2,28+len(data)+len(self.binary))+struct.pack('<II',len(data),0x4e4f534a)+data+struct.pack('<II',len(self.binary),0x004e4942)+self.binary)
 
-def lettering(label,origin,right,up,normal,height,width):
+def lettering(label,origin,right,up,normal,height,width,max_depth=None):
     glyph=GLYPHS[label];v=np.array(glyph['vertices']);size=np.array(glyph['size']);scale=min(height/size[1],width/size[0])
-    p=np.array(origin)+scale*(v[:,0,None]*np.array(right)+v[:,1,None]*np.array(up)+v[:,2,None]*np.array(normal))
+    zscale=min(scale,max_depth/size[2]) if max_depth else scale
+    p=np.array(origin)+scale*(v[:,0,None]*np.array(right)+v[:,1,None]*np.array(up))+zscale*v[:,2,None]*np.array(normal)
     faces=np.array(glyph['triangles']);triangles=p[faces]
     cross=np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0])
     valid=np.linalg.norm(cross,axis=1)>1e-9;faces=faces[valid];p=triangles[valid].reshape(-1,3)
@@ -131,7 +132,9 @@ def lettering(label,origin,right,up,normal,height,width):
 def build(style,kind):
     folder=ROOT/'models'/('' if style['family']=='dragon' else style['key']);source=folder/'d6.glb';doc,binary=load(source)
     info=META[0]['d6'] if style['family']=='dragon' else META[2][style['key']]['d6'] if style['family']=='artisan' else META[1][style['key']]['d6']
-    length=info['radius']/math.sqrt(3)
+    # Derive hull size from its canonical collider, not decoration metadata.
+    # Rose Reliquary's old metadata radius records a flower petal's radius.
+    radius=SHAPES['d6']['scale']*100;length=radius/math.sqrt(3)
     stretch=(np.eye(3)*.88+np.ones((3,3))*(1.65-.88)/3) if style['key']=='runic' else np.eye(3)
     inverse=np.linalg.inv(stretch*length)
     writer=Writer(doc,binary);ink=None;body_triangles=0
@@ -159,7 +162,7 @@ def build(style,kind):
             result=(f['value']-1)%3-1;label={-1:'−',0:'',1:'+'}[result]
             centre=vertices[f['indices']].mean(axis=0);normal=np.array(f['normal'])
             if label:
-                attrs,indices=lettering(label,centre+normal*.8,f['right'],f['up'],normal,info['radius']*.58,info['radius']*.69)
+                attrs,indices=lettering(label,centre+normal*.8,f['right'],f['up'],normal,radius*.58,radius*.69)
                 letters.append((attrs,indices,ink))
             records.append({'colliderValue':f['value'],'value':result,'label':label,'normal':f['normal'],'up':f['up'],'right':f['right']})
     else:
@@ -167,7 +170,7 @@ def build(style,kind):
         # cap index 8 (value 2); -Z is cap index 9 (value 1).
         for sign,value,label in [(1,2,'2'),(-1,1,'1')] if kind=='d2' else [(1,1,'HEADS'),(-1,0,'TAILS')]:
             normal=[0,0,sign];right=[sign,0,0];up=[0,1,0]
-            attrs,indices=lettering(label,[0,0,sign*6.4],right,up,normal,65 if kind=='d2' else 30,125)
+            attrs,indices=lettering(label,[0,0,sign*6.4],right,up,normal,65 if kind=='d2' else 30,125,max_depth=.7)
             letters.append((attrs,indices,ink));records.append({'colliderValue':2 if sign==1 else 1,'value':value,'label':label,'normal':normal,'up':up,'right':right})
     letter_node=writer.mesh('AuxiliaryLabels_'+style['key']+'_'+kind,letters)
     old=doc['nodes'][doc['scenes'][doc.get('scene',0)]['nodes'][0]]
@@ -177,7 +180,7 @@ def build(style,kind):
         glow=writer.doc['nodes'][letter_node]['name'],auxiliaryRevision='1.3.1',sourceD6=hashlib.sha256(source.read_bytes()).hexdigest())
     output=folder/(kind+'.glb');writer.finish(output,root)
     report={'sourceModel':str(source.relative_to(ROOT)),'sourceSHA256':root['extras']['sourceD6'],
-        'model':str(output.relative_to(ROOT)),'radius':info['radius'] if kind=='df' else 90,
+        'model':str(output.relative_to(ROOT)),'radius':radius if kind=='df' else 90,
         'physicsShape':root['extras']['physicsShape'],'faces':records,'materialsCopiedExactly':writer.doc['materials']==doc['materials'],
         'bodyTriangles':body_triangles,'triangles':sum(writer.doc['accessors'][p['indices']]['count']//3 for m in writer.doc['meshes'] for p in m['primitives'])}
     print('BUILT',style['key'],kind,report['triangles'],flush=True);return report

@@ -12,7 +12,7 @@ size=int(sys.argv[sys.argv.index('--size')+1]) if '--size' in sys.argv else 1000
 face_value=int(sys.argv[sys.argv.index('--face')+1]) if '--face' in sys.argv else 20
 yaw=float(sys.argv[sys.argv.index('--yaw')+1]) if '--yaw' in sys.argv else 0
 metas=[json.loads((ROOT/'docs'/name).read_text()) for name in ['model-metadata.json','collection-models.json','artisan-models.json']]
-auxmeta=json.loads((ROOT/'docs/auxiliary-models.json').read_text()) if auxiliary else {}
+auxmeta=json.loads((ROOT/'docs/auxiliary-models.json').read_text()) if full else {}
 OUT=ROOT/'previews/actual';OUT.mkdir(exist_ok=True)
 def bc(p):return Vector((p[0],-p[2],p[1]))
 def light(name,location,power,scale):
@@ -30,7 +30,7 @@ def setup():
  return scene
 for s in styles:
  if selected and s['key'] not in selected:continue
- kinds=['d2','dc','df'] if auxiliary else ['d4','d6','d8','d10','d12','d20','d100'] if full else ['d20']
+ kinds=['d2','dc','df'] if auxiliary else ['d2','dc','d4','d6','df','d8','d10','d12','d20','d100'] if full else ['d20']
  if any(not (ROOT/'models'/('' if s['family']=='dragon' else s['key'])/(k+'.glb')).exists() for k in kinds):continue
  scene=setup();labels=[];source_hashes={}
  if s['key']=='opal':
@@ -43,14 +43,14 @@ for s in styles:
   parent=bpy.data.objects.new('Display_'+kind,None);bpy.context.collection.objects.link(parent)
   for ob in loaded:
    if ob.parent not in loaded:ob.parent=parent
-  info=auxmeta[s['key']][kind] if auxiliary else metas[0][kind] if s['family']=='dragon' else metas[2][s['key']][kind] if s['family']=='artisan' else metas[1][s['key']][kind]
+  info=auxmeta[s['key']][kind] if kind in ['d2','dc','df'] else metas[0][kind] if s['family']=='dragon' else metas[2][s['key']][kind] if s['family']=='artisan' else metas[1][s['key']][kind]
   face=next((f for f in info['faces'] if f['value']==(1 if kind=='d4' else face_value if kind=='d20' else 6 if kind=='d6' else info['faces'][0]['value'])),info['faces'][0])
   src=Matrix((bc(face['right']),bc(face['up']),bc(face['normal']))).transposed();n=Vector((0,-.86,.52));right=Vector((1,0,0));up=n.cross(right);target=Matrix((right,up,n)).transposed()
   parent.rotation_mode='QUATERNION';parent.rotation_quaternion=Quaternion(Vector((0,0,1)),math.radians(yaw))@(target@src.transposed()).to_quaternion();parent.scale=(.01,.01,.01)
   if kind=='d4' and not (s['key']=='runic'):parent.rotation_quaternion=bc(face['normal']).rotation_difference(Vector((0,0,-1)))
   bpy.context.view_layer.update();coords=[ob.matrix_world@Vector(c) for ob in loaded if ob.type=='MESH' for c in ob.bound_box];parent.location.z=-min(p.z for p in coords)+.015
   if full:
-   parent.location.x=(i-1.5)*2.45 if i<4 else (i-5)*2.6;parent.location.y=1.2 if i<4 else -1.4
+   parent.location.x=(i%5-2)*2.45;parent.location.y=1.2 if i<5 else -1.4;scene.camera.data.ortho_scale=13.3
   if auxiliary:parent.location.x=(i-1)*2.6;parent.location.y=0;scene.camera.data.ortho_scale=8.4
   labels.append({'kind':kind,'x':parent.location.x,'y':parent.location.y})
   # A physically metallic surface needs no custom shader to retain its authored
@@ -62,7 +62,7 @@ for s in styles:
       if m and m.name.startswith('Eda_DragonScales'):
        bs=m.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=(.035,.19,.55,1)
   bpy.context.view_layer.update()
- suffix='-auxiliary' if auxiliary else '-set' if full else '-d20'+(f'-face{face_value}' if '--face' in sys.argv else '')+(f'-yaw{int(yaw)}' if yaw else '')
+ suffix='-auxiliary' if auxiliary else '-full-set-v1.3.1' if full else '-d20'+(f'-face{face_value}' if '--face' in sys.argv else '')+(f'-yaw{int(yaw)}' if yaw else '')
  scene.render.filepath=str(OUT/(s['key']+suffix+'.png'));bpy.ops.render.render(write_still=True)
  (OUT/(s['key']+suffix+'.json')).write_text(json.dumps({'style':s['key'],'version':json.loads((ROOT/'module.json').read_text())['version'],'renderer':'Blender Cycles CPU','samples':samples,'size':size,'full_set':full,'source_hashes':source_hashes},indent=2)+'\n')
  print('RENDERED',s['key'],'full set' if full else 'd20',flush=True)
