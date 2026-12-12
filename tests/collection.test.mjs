@@ -11,8 +11,9 @@ for(const style of COLLECTION.filter(s=>['core','foil'].includes(s.family)))for(
  test(`${style.key}/${type}: embedded glass model, contained core or foil, one cloneable root`,()=>{
   const j=glb(style,type),node=j.nodes[j.scenes[j.scene??0].nodes[0]];assert.equal(j.scenes[j.scene??0].nodes.length,1);assert.equal(node.extras.dieType,type);assert.equal(node.extras.style,style.key);assert.equal(node.children.length,j.meshes.length);assert.ok(j.nodes.some(n=>n.name===node.extras.glow));
   for(const b of j.buffers)assert.equal(b.uri,undefined);for(const i of j.images??[])assert.ok(Number.isInteger(i.bufferView));
-  const shell=j.materials.find(m=>m.name.startsWith('Eda_ResinShell'));assert.ok(Math.abs(shell.extensions.KHR_materials_transmission.transmissionFactor-(style.conceptRevision?.94:1))<1e-6);assert.ok(shell.extensions.KHR_materials_volume.thicknessFactor>0);
-  assert.ok(j.nodes.some(m=>m.name.startsWith(style.family==='core'?'LiquidCore_':'HolographicFoil_')));
+  const shell=j.materials.find(m=>m.name.startsWith('Eda_ResinShell'));assert.ok(Math.abs(shell.extensions.KHR_materials_transmission.transmissionFactor-(style.organicRevision?.98:style.conceptRevision?.94:1))<1e-6);assert.ok(shell.extensions.KHR_materials_volume.thicknessFactor>0);
+  if(style.organicRevision){assert.ok(!j.nodes.some(n=>n.name.startsWith('ConceptField_')));assert.ok(j.nodes.some(n=>n.name.startsWith(style.family==='foil'?'FoldedFoil_':style.key==='sakura'?'DriedBlossoms_':style.key==='grove'?'MossIsland_':style.key==='familiar'?'FamiliarBody_':'OrganicClouds_')));}
+  else assert.ok(j.nodes.some(m=>m.name.startsWith(style.family==='core'?'LiquidCore_':'HolographicFoil_')));
   if(style.decoration)assert.ok(j.materials.some(m=>m.name.startsWith('Eda_Decoration')&&m.alphaMode==='MASK'));
   if(style.leaf)assert.ok(j.meshes.some(m=>m.name.startsWith('GoldLeaf')));
   assert.ok(meta[style.key][type].triangles<(style.conceptRevision?45000:20000));assert.ok(meta[style.key][type].coreRadius<meta[style.key][type].radius*.8);

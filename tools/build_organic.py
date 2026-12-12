@@ -42,8 +42,9 @@ def field(recipe,p):
         vein=np.abs(np.sin(x*4.8+y*3.7+np.sin(z*4)+n*2))**12
         c=mix('#d99bb7','#f4dbe3',np.clip(n*.55+vein*.35,0,1));height=.012*fine+.01*vein
     elif recipe=='opal':
-        c=np.ones_like(p)*colour('#ececf2');a=np.sin(x*7+y*3+z*4)*.5+.5;b=np.sin(z*6-y*4+x*2)*.5+.5
-        c=c*.79+mix('#83cdda','#ebb8d1',a)*.14+mix('#f5d691','#b6b5e4',b)*.07;height=.004*fine
+        hue=x*.28+y*.21-z*.17+n*.10
+        c=.76+.24*np.cos(math.tau*(hue[...,None]+np.array([0,1/3,2/3])))
+        c=c*.90+colour('#f1eff5')*.10;height=.004*fine
     elif recipe=='runic':
         c=mix('#acd7e6','#eef3ec',np.clip(n*.9+.05,0,1));c=c*.94+mix('#d8c7eb','#efdfa2',noise(p*.8))*.06;height=.006*fine
     elif recipe=='fracture':
@@ -95,11 +96,11 @@ def apply_atlas(attrs,indices,frames,size,tile):
 def natural_material(writer,index,style,recipe,atlas,normal):
     old=writer.doc['materials'][index];m=copy.deepcopy(old);p=m.setdefault('pbrMetallicRoughness',{})
     p.update(baseColorFactor=[1,1,1,1],baseColorTexture={'index':atlas},metallicFactor=1 if recipe=='fracture' else 0,
-        roughnessFactor={'opal':.075,'runic':.17,'fracture':.23,'quartz':.22,'malachite':.17,'wood':.5,'ivory':.42,'velvet':.91}[recipe])
+        roughnessFactor={'opal':.055,'runic':.17,'fracture':.23,'quartz':.22,'malachite':.17,'wood':.5,'ivory':.42,'velvet':.91}[recipe])
     p.pop('metallicRoughnessTexture',None);m['normalTexture']={'index':normal,'scale':.55 if recipe=='wood' else .3};m['doubleSided']=False;m['alphaMode']='OPAQUE';m.pop('emissiveFactor',None);m.pop('emissiveTexture',None)
     ext=m.setdefault('extensions',{})
     if recipe in ['opal','runic','quartz']:
-        ext.update(KHR_materials_transmission={'transmissionFactor':{'opal':.55,'runic':.66,'quartz':.18}[recipe]},KHR_materials_ior={'ior':1.48},KHR_materials_volume={'thicknessFactor':2,'attenuationDistance':500,'attenuationColor':[1,.98,.99]})
+        ext.update(KHR_materials_transmission={'transmissionFactor':{'opal':.76,'runic':.66,'quartz':.18}[recipe]},KHR_materials_ior={'ior':1.48},KHR_materials_volume={'thicknessFactor':2,'attenuationDistance':500,'attenuationColor':[1,.98,.99]})
     else:
         for key in ['KHR_materials_transmission','KHR_materials_volume']:ext.pop(key,None)
     if recipe in ['opal','runic','malachite','fracture','quartz']:
@@ -113,6 +114,9 @@ def clear_material(writer,index,style):
     if style['key'] in ['midnight','midnight-cheeky']:body=np.array([.42,.58,.90])
     if style['key']=='sakura':body=np.array([1,.78,.86])
     if style['key']=='honey':body=np.array([1,.63,.16])
+    if style['key']=='cotton':body=np.array([.93,.88,.99])
+    if style['key']=='twilight':body=np.array([.80,.83,1])
+    if style['key']=='emberfrost':body=np.ones(3)
     p.update(baseColorFactor=[*body,1],metallicFactor=0,roughnessFactor=.055)
     for key in ['baseColorTexture','metallicRoughnessTexture']:p.pop(key,None)
     m.pop('normalTexture',None);m.pop('emissiveFactor',None);m.pop('emissiveTexture',None);m['doubleSided']=False;m['alphaMode']='OPAQUE'
@@ -124,6 +128,8 @@ def build(style,kind,baseline,metadata):
     info=metadata[family_file][key][kind];name=f'models/{key}/{kind}.glb';source=baseline.read(name);doc,binary=load(source);writer=Writer(doc,binary)
     vertices,radius=hull(style,kind);face_normals=np.array([f['normal'] for f in info['faces']]);plane_dist=np.array([vertices[f['indices']].mean(0)@face_normals[i] for i,f in enumerate(info['faces'])]);limit=min(plane_dist)*.91
     studio=Studio(writer,key,limit,key+'-'+kind)
+    primary=next((f for f in info['faces'] if f['value']==(1 if kind=='d4' else 20 if kind=='d20' else 6 if kind=='d6' else max(g['value'] for g in info['faces']))),info['faces'][0])
+    basis=np.column_stack([primary['right'],primary['up'],primary['normal']])
     atlas=make_atlas(writer,style,kind,info,recipe,vertices,radius) if recipe in NATURAL else None
     remove=['ConceptField_','CloudInterior','Cloud0_','Cloud1_','Cloud2_','Cloud3_','StormField_','FaceLightning_']
     if recipe in ['nebula','lunar','honey','woodland','tide','blossom','familiar','ember']:remove+=['LiquidCore_']
@@ -142,31 +148,42 @@ def build(style,kind,baseline,metadata):
                 if atlas:
                     natural_material(writer,mat_index,style,recipe,atlas[0],atlas[1]);attrs,indices=apply_atlas(attrs,indices,atlas[2],atlas[3],atlas[4])
                 else:clear_material(writer,mat_index,style)
+                if recipe=='ember':
+                    t=np.clip((attrs['POSITION']@basis[:,0])/radius/.5+.5,0,1)
+                    colours=np.array(rgb('#62c5eb'))*(1-t[:,None])+np.array(rgb('#f36d42'))*t[:,None]
+                    attrs['COLOR_0']=np.column_stack([.55+.45*colours,np.ones(len(t))])
+            if recipe=='fracture' and node['name'].startswith('Numerals_'):
+                writer.doc['materials'][mat_index]=material(writer.doc['materials'][mat_index]['name'],'#172031',.42,.03)
             if recipe=='rose' and node['name'].startswith('PetalsOrCaps_'):
                 m=writer.doc['materials'][mat_index];m['pbrMetallicRoughness'].update(metallicFactor=0,roughnessFactor=.68);m.setdefault('extensions',{})['KHR_materials_sheen']={'sheenColorFactor':[.12,.04,.08],'sheenRoughnessFactor':.7};writer.doc['extensionsUsed']=sorted(set(writer.doc.get('extensionsUsed',[]))|{'KHR_materials_sheen'})
+            if recipe=='rose' and node['name'].startswith(('PetalsOrCaps_','LivingLeaves_','Stems_')):
+                attrs['POSITION']=attrs['POSITION']@basis.T;attrs['NORMAL']=attrs['NORMAL']@basis.T
             output.append((attrs,indices,mat_index))
         writer.mesh(node['name'],output,node.get('extras'))
-    if recipe=='foil':studio.foil(['#73dbe9','#d687d9','#f6cf85','#a69bea'],100)
+    if recipe=='foil':studio.foil(['#52d0e5','#c56ccf','#ebbf6e','#8e83dd'],110,(.055,.18))
     elif recipe=='icefoil':studio.foil(['#c7f4f4','#edb6d4','#c0bde7','#e7f1f7'],145)
     elif recipe=='nebula':studio.wisps(['#17336f','#593080','#853c87'],3)
     elif recipe=='lunar':studio.wisps(['#bad7ea','#dce7ee','#aca9c7'],3)
     elif recipe=='tide':studio.wisps(['#65bdca','#dcadbb','#c0e6da'],3)
-    elif recipe=='ember':studio.wisps(['#4ab6df','#e68442','#9ed9e7','#eac579'],4)
+    elif recipe=='ember':
+        studio.wisps(['#2075c5','#b6e4f2'],1,offset=(-.25,0,0),scale=.72)
+        studio.wisps(['#db451e','#f2a33b'],1,offset=(.25,0,0),scale=.72)
     elif recipe=='honey':studio.honeycomb()
     elif recipe=='woodland':studio.garden(True);studio.wisps(['#6e608f','#b49eca'],1)
     elif recipe=='blossom':studio.flowers()
     elif recipe=='familiar':studio.cat();studio.wisps(['#5c4a85','#8e77b6'],1)
     elif recipe=='cloud':
-        studio.wisps(['#eebed9','#b8deed','#cec2e6'],3,True)
-        mat=studio.mat('CloudPigment','#ffffff',.82,trans=.05,alpha=.75,sheen=True)
-        for j,c in enumerate(['#e7bfd8','#c5e5f0','#ddd0ed','#f2d9e7']):
+        studio.wisps(['#ea81b8','#70c7e7','#ad83d4'],3,True)
+        mat=studio.mat('CloudPigment','#ffffff',.82,trans=.12,sheen=True)
+        for j,c in enumerate(['#eea0cb','#84cfe8','#c0a1df','#edbddc']):
             centre=np.array([studio.rng.uniform(-.3,.3) for _ in range(3)])*limit;studio.sphere('SoftCloudPuffs',centre,limit*np.array([.3,.22,.25]),c,mat,bump=.22)
-    elif recipe=='twilight':studio.crystals(['#b4d7ed','#c6a7dc','#dce9ee'],5)
+    elif recipe=='twilight':studio.crystals(['#73bcd9','#9575be','#d7d9ee'],5)
     elif recipe=='opal':studio.foil(['#cde8e7','#eccdde','#e6dcae'],55)
     elif recipe=='astral':studio.planet()
     elif recipe=='terrarium':studio.garden()
     elif recipe=='storm':studio.lightning()
-    names=studio.finish();root=original_root(doc);root.pop('children',None)
+    if recipe in ['nebula','lunar','astral','ember']:studio.sparkles()
+    names=studio.finish(basis if recipe in ['woodland','familiar','astral','terrarium','twilight','storm','honey','ember'] else None);root=original_root(doc);root.pop('children',None)
     root['extras']['organicRevision']='1.4.0';root['extras']['sourceSHA256']=hashlib.sha256(source).hexdigest()
     if not any(n.get('name')==root['extras'].get('glow') for n in writer.doc['nodes']):root['extras']['glow']=names[0] if names else writer.doc['nodes'][0]['name']
     writer.finish(ROOT/name,root)

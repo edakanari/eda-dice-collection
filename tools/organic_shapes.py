@@ -39,7 +39,9 @@ class Studio:
         m=material('Eda_'+tag+'__'+self.key,colour,rough,metal)
         m['pbrMetallicRoughness']['baseColorFactor'][3]=alpha
         ext={}
-        if trans:ext.update(KHR_materials_transmission={'transmissionFactor':trans},KHR_materials_ior={'ior':1.46},KHR_materials_volume={'thicknessFactor':2,'attenuationDistance':250,'attenuationColor':[.97,.98,1]})
+        if trans:
+            ext.update(KHR_materials_transmission={'transmissionFactor':trans},KHR_materials_ior={'ior':1.46})
+            if alpha>=1:ext['KHR_materials_volume']={'thicknessFactor':2,'attenuationDistance':250,'attenuationColor':[.97,.98,1]}
         if alpha<1:m['alphaMode']='BLEND';m['doubleSided']=True
         if emit:
             m['emissiveFactor']=rgb(colour);ext['KHR_materials_emissive_strength']={'emissiveStrength':emit}
@@ -47,9 +49,13 @@ class Studio:
         if ext:m['extensions']=ext;self.w.doc['extensionsUsed']=sorted(set(self.w.doc.get('extensionsUsed',[]))|set(ext))
         i=len(self.w.doc['materials']);self.w.doc['materials'].append(m);self.mats[ident]=i;return i
     def add(self,name,geom,mat):self.parts.setdefault(name,[]).append((*geom,mat))
-    def finish(self):
+    def finish(self,basis=None):
         names=[]
         for name,parts in self.parts.items():
+            if basis is not None:
+                for attrs,_,_ in parts:
+                    attrs['POSITION']=attrs['POSITION']@basis.T
+                    attrs['NORMAL']=attrs['NORMAL']@basis.T
             node=self.w.mesh(name+'_'+self.key,parts);names.append(self.w.doc['nodes'][node]['name'])
         return names
     def sphere(self,name,centre,scale,colour,mat,phase=None,segments=20,rings=12,bump=.10):
@@ -77,7 +83,7 @@ class Studio:
             for i in range(segments):polygons.append([j*segments+i,j*segments+(i+1)%segments,(j+1)*segments+(i+1)%segments,(j+1)*segments+i])
         polygons.extend([list(reversed(range(segments))),list(range((len(points)-1)*segments,len(points)*segments))])
         self.add(name,geometry(vertices,polygons,expected=normals),mat)
-    def wisps(self,colours,count=3,pastel=False):
+    def wisps(self,colours,count=3,pastel=False,offset=(0,0,0),scale=1):
         # An implicit, noise-warped pigment volume has billowing lobes in every
         # direction. It avoids the smooth tubular ribbons of the early sample.
         mat=self.mat('OrganicPigment','#ffffff',.73 if pastel else .58,trans=.18 if pastel else .32,sheen=pastel)
@@ -109,23 +115,31 @@ class Studio:
                     pieces.extend([np.stack([v[0],v[1],v[2]],1),np.stack([v[0],v[2],v[3]],1)])
             if not pieces:continue
             points=np.concatenate(pieces).reshape(-1,3);eps=.002;gradient=np.column_stack([(density(points+np.eye(3)[i]*eps)-density(points-np.eye(3)[i]*eps))/(2*eps) for i in range(3)])
-            normals=-unit(gradient);points*=self.r
+            normals=-unit(gradient);points=(points*scale+np.array(offset))*self.r
             c1=np.array(rgb(colours[k%len(colours)]));c2=np.array(rgb(colours[(k+1)%len(colours)]));blend=np.clip(.5+points[:,1]/(self.r*1.8),0,1)
             rgba=np.column_stack([c1*(1-blend[:,None])+c2*blend[:,None],np.ones(len(points))])
             attrs,indices=geometry(points,np.arange(len(points)).reshape(-1,3),rgba,normals)
             # Preserve the analytic implicit-surface normals across tetrahedra.
             attrs['NORMAL']=normals
             self.add('OrganicClouds',(attrs,indices),mat)
-    def foil(self,palette,count=90):
+    def foil(self,palette,count=90,size_range=(.025,.10)):
         for j in range(count):
             direction=unit(np.array([self.rng.uniform(-1,1) for _ in range(3)]));centre=direction*self.r*self.rng.uniform(.10,.82)
-            basis=frame(unit(np.array([self.rng.uniform(-1,1) for _ in range(3)])));size=self.r*self.rng.uniform(.025,.10)
+            basis=frame(unit(np.array([self.rng.uniform(-1,1) for _ in range(3)])));size=self.r*self.rng.uniform(*size_range)
             colour=palette[j%len(palette)];mat=self.mat('HoloFoil',colour,.20,.82)
             m=self.w.doc['materials'][mat];m.setdefault('extensions',{})['KHR_materials_iridescence']={'iridescenceFactor':.9,'iridescenceIor':1.3,'iridescenceThicknessMinimum':100,'iridescenceThicknessMaximum':480};m['doubleSided']=True
             self.w.doc['extensionsUsed']=sorted(set(self.w.doc.get('extensionsUsed',[]))|{'KHR_materials_iridescence'})
             n=self.rng.choice([4,5,6]);points=[centre+basis@np.array([math.cos(i*TAU/n)*size,math.sin(i*TAU/n)*size*self.rng.uniform(.5,1),self.rng.uniform(-.24,.24)*size]) for i in range(n)]
             points.append(centre+basis[:,2]*size*.35)
             self.add('FoldedFoil',geometry(points,[[i,(i+1)%n,n] for i in range(n)],smooth=False),mat)
+    def sparkles(self,count=220):
+        mat=self.mat('Stardust','#b8cbe8',.21,.78,emit=.12)
+        for j in range(count):
+            direction=unit(np.array([self.rng.uniform(-1,1) for _ in range(3)]));centre=direction*self.r*self.rng.uniform(.18,.91)
+            basis=frame(unit(np.array([self.rng.uniform(-1,1) for _ in range(3)])));size=self.r*self.rng.uniform(.003,.012)
+            points=[centre+basis@np.array([math.cos(a)*size,math.sin(a)*size,0]) for a in [0,TAU/3,TAU*2/3]]
+            self.w.doc['materials'][mat]['doubleSided']=True
+            self.add('ScatteredStardust',geometry(points,[[0,1,2]],smooth=False),mat)
     def petal(self,name,centre,axis,length,width,colour,mat,angle=0):
         basis=frame(axis);spin=np.array([[math.cos(angle),-math.sin(angle),0],[math.sin(angle),math.cos(angle),0],[0,0,1]]);basis=basis@spin
         vertices=[];rgba=[];rows=8;cols=7

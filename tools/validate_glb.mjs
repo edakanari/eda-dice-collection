@@ -17,4 +17,4 @@ for(const file of files){
 await fs.writeFile(path.join(root,'docs/gltf-validation.json'),JSON.stringify(results,null,2)+'\n');
 const sum=k=>results.reduce((a,r)=>a+r[k],0);
 console.log(JSON.stringify({models:results.length,errors:sum('errors'),warnings:sum('warnings'),infos:sum('infos')}));
-process.exitCode=sum('errors')?1:0;
+process.exitCode=sum('errors')||sum('warnings')?1:0;

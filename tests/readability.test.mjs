@@ -9,9 +9,10 @@ import {compileCrystalMaterial} from '../scripts/collection-materials.js';
 const root=new URL('../',import.meta.url);
 function json(path){return JSON.parse(fs.readFileSync(new URL(path,root)));}
 function model(path){const b=fs.readFileSync(new URL(path,root));return JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));}
-test('only the 23 authorised refinements change models; retired models are archived',()=>{
+test('the v1.3.0 revision history and retired-model archive remain intact',()=>{
  const d=json('docs/eda-decisions-v1.3.0.json'),hashes=json('docs/v1.2.4-model-hashes.json');assert.equal(Object.keys(hashes).length,301);const allowed=new Set(d.styles.filter(r=>r.action==='refine').map(r=>r.key)),removed=d.styles.filter(r=>r.action==='remove');assert.deepEqual(removed.map(r=>r.number),[19,20]);let changes=0;
- for(const [file,hash] of Object.entries(hashes)){const retired=removed.some(r=>file.startsWith('models/'+r.key+'/'));const actual=retired?'archive/removed-v1.3.0/'+file:file;const now=createHash('sha256').update(fs.readFileSync(new URL(actual,root))).digest('hex');if(retired){assert.equal(now,hash);assert.ok(!fs.existsSync(new URL(file,root)));}else if(now!==hash){assert.ok(allowed.has(file.split('/')[1]),file);changes++;}}
+ const baseline=json('docs/v1.4.0-preservation.json');assert.equal(baseline.baselineSHA256,'28601265cb15145066b959973a49010877a59d1027011a61dc0520432c1fb567');
+ for(const [file,hash] of Object.entries(hashes)){const retired=removed.some(r=>file.startsWith('models/'+r.key+'/'));if(retired){const actual='archive/removed-v1.3.0/'+file;assert.equal(createHash('sha256').update(fs.readFileSync(new URL(actual,root))).digest('hex'),hash);assert.ok(!fs.existsSync(new URL(file,root)));}else if(baseline.models[file].before!==hash){assert.ok(allowed.has(file.split('/')[1]),file);changes++;}}
  assert.equal(changes,161);assert.equal(COLLECTION.length,41);
 });
 test('Feywild Bloom is exactly preserved as the approved extra set 43',()=>{

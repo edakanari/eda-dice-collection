@@ -35,6 +35,20 @@ def values(doc,binary,index):
 def unit(a):
     return a/np.maximum(np.linalg.norm(a,axis=-1,keepdims=True),1e-15)
 
+def tangents(attrs,indices):
+    """Author a portable tangent frame for normal-mapped geometry."""
+    p=attrs['POSITION'];n=unit(attrs['NORMAL']);uv=attrs['TEXCOORD_0'];tri=np.asarray(indices).reshape(-1,3)
+    a=p[tri[:,1]]-p[tri[:,0]];b=p[tri[:,2]]-p[tri[:,0]];u=uv[tri[:,1]]-uv[tri[:,0]];v=uv[tri[:,2]]-uv[tri[:,0]]
+    det=u[:,0]*v[:,1]-u[:,1]*v[:,0];valid=np.abs(det)>1e-12;inv=np.divide(1,det,out=np.zeros_like(det),where=valid)
+    t=(a*v[:,1,None]-b*u[:,1,None])*inv[:,None];bt=(b*u[:,0,None]-a*v[:,0,None])*inv[:,None]
+    total=np.zeros_like(p);bitotal=np.zeros_like(p)
+    for j in range(3):np.add.at(total,tri[:,j],t);np.add.at(bitotal,tri[:,j],bt)
+    total-=n*np.sum(n*total,axis=1,keepdims=True);bad=np.linalg.norm(total,axis=1)<1e-9
+    axis=np.zeros_like(n);axis[:,0]=1;axis[np.abs(n[:,0])>.9]=[0,1,0]
+    total[bad]=np.cross(axis[bad],n[bad]);total=unit(total)
+    handed=np.where(np.sum(np.cross(n,total)*bitotal,axis=1)<0,-1,1)
+    return np.column_stack([total,handed])
+
 def tessellate(attributes,indices,inverse):
     """Subdivide long edges before curving; retain interpolated UV/colour data."""
     keys=list(attributes);widths=[attributes[k].shape[1] for k in keys]
@@ -97,6 +111,8 @@ class Writer:
         groups={}
         for attrs,indices,material in primitives:
             if not len(indices):continue
+            if self.doc['materials'][material].get('normalTexture') and 'TANGENT' not in attrs:
+                attrs=dict(attrs);attrs['TANGENT']=tangents(attrs,indices)
             group=groups.setdefault((material,tuple(sorted(attrs))),[])
             group.append((attrs,np.asarray(indices)))
         primitives=[]

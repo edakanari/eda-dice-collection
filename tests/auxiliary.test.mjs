@@ -20,10 +20,10 @@ test('all 41 styles register all ten native dice types, including coins and Fate
  }
  assert.equal(shapeFor(COLLECTION.find(s=>s.key==='runic'),'df'),'eda.crystal.d6');
 });
-test('all 287 previously approved models stay byte-for-byte unchanged',()=>{
- const preservation=JSON.parse(fs.readFileSync(new URL('docs/v1.3.1-preservation.json',root)));
- assert.equal(preservation.preservedModels,287);
- for(const [name,hash] of Object.entries(preservation.sha256))assert.equal(digest(fs.readFileSync(new URL(name,root))),hash,name);
+test('the organic review changes 28 styles and preserves the other 91 original models exactly',()=>{
+ const p=JSON.parse(fs.readFileSync(new URL('docs/v1.4.0-preservation.json',root)));
+ assert.equal(p.originalModels,287);assert.equal(p.changedModels,196);assert.equal(p.preservedModels,91);assert.equal(p.refinedStyles.length,28);assert.equal(p.preservedStyles.length,13);
+ for(const [name,row] of Object.entries(p.models)){assert.equal(digest(fs.readFileSync(new URL(name,root))),row.after,name);assert.equal(row.before!==row.after,row.changed);assert.equal(row.changed,p.refinedStyles.includes(name.split('/')[1]));}
 });
 test('all 410 added faces agree with the actual upstream collider result reader',()=>{
  const report=JSON.parse(fs.readFileSync(new URL('docs/auxiliary-physics.json',root)));

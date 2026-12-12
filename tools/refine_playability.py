@@ -82,12 +82,15 @@ def molten(doc,binary,info,key,kind):
     h=heat*3;index=np.minimum(2,h.astype(int));image=np.uint8(srgb[index]*(1-(h-index))[...,None]+srgb[index+1]*(h-index)[...,None])
     texture=add_texture(writer,Image.fromarray(image))
     lava=material('Eda_MoltenLava__obsidian','#ffffff',.28,.05)
-    lava['pbrMetallicRoughness']['baseColorTexture']={'index':texture};lava['emissiveTexture']={'index':texture};lava['emissiveFactor']=[1,.18,.003]
-    lava['extensions']={'KHR_materials_emissive_strength':{'emissiveStrength':1.35},'KHR_materials_clearcoat':{'clearcoatFactor':.28,'clearcoatRoughnessFactor':.12}}
+    lava['pbrMetallicRoughness']['baseColorTexture']={'index':texture};lava['emissiveTexture']={'index':texture};lava['emissiveFactor']=[1,.55,.002]
+    lava['extensions']={'KHR_materials_emissive_strength':{'emissiveStrength':.95},'KHR_materials_clearcoat':{'clearcoatFactor':.28,'clearcoatRoughnessFactor':.12}}
     basalt=material('Eda_Basalt__obsidian','#19181e',.88,.04)
-    grain=np.random.default_rng(138).normal(25,4,(512,512)).clip(13,43)
+    grain=np.random.default_rng(138).normal(39,10,(512,512)).clip(15,65)
     grain_texture=add_texture(writer,Image.fromarray(np.uint8(np.stack([grain,grain*.96,grain*1.04],axis=-1))))
     basalt['pbrMetallicRoughness']['baseColorFactor']=[1,1,1,1];basalt['pbrMetallicRoughness']['baseColorTexture']={'index':grain_texture}
+    pits=np.asarray(Image.fromarray(np.uint8(grain)).filter(ImageFilter.GaussianBlur(.7)))/255
+    dy,dx=np.gradient(pits);normal_map=unit(np.stack([-dx*10,-dy*10,np.ones_like(dx)],axis=-1))
+    basalt['normalTexture']={'index':add_texture(writer,Image.fromarray(np.uint8((normal_map*.5+.5)*255))),'scale':1.2}
     lava_index=len(writer.doc['materials']);writer.doc['materials'].append(lava)
     basalt_index=len(writer.doc['materials']);writer.doc['materials'].append(basalt)
     writer.doc['extensionsUsed']=sorted(set(writer.doc.get('extensionsUsed',[]))|{'KHR_materials_emissive_strength','KHR_materials_clearcoat'})

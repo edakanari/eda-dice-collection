@@ -62,7 +62,7 @@ for s in styles:
       if m and m.name.startswith('Eda_DragonScales'):
        bs=m.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=(.035,.19,.55,1)
   bpy.context.view_layer.update()
- suffix='-auxiliary' if auxiliary else '-full-set-v1.3.1' if full else '-d20'+(f'-face{face_value}' if '--face' in sys.argv else '')+(f'-yaw{int(yaw)}' if yaw else '')
+ suffix='-auxiliary' if auxiliary else '-full-set-v'+json.loads((ROOT/'module.json').read_text())['version'] if full else '-d20'+(f'-face{face_value}' if '--face' in sys.argv else '')+(f'-yaw{int(yaw)}' if yaw else '')
  scene.render.filepath=str(OUT/(s['key']+suffix+'.png'));bpy.ops.render.render(write_still=True)
  (OUT/(s['key']+suffix+'.json')).write_text(json.dumps({'style':s['key'],'version':json.loads((ROOT/'module.json').read_text())['version'],'renderer':'Blender Cycles CPU','samples':samples,'size':size,'full_set':full,'source_hashes':source_hashes},indent=2)+'\n')
  print('RENDERED',s['key'],'full set' if full else 'd20',flush=True)

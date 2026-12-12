@@ -21,5 +21,5 @@ export function processArtisanMaterial(style,type,material,appearance={}){
   if(material.isMeshPhysicalMaterial)material.iridescence=0;
   material.emissive?.set('#000000');
  }
- material.customProgramCacheKey=()=>`eda-artisan-1.2.1:${style.key}:${tag}:${contrast}`;
+ material.customProgramCacheKey=()=>`eda-artisan-1.4.0:${style.key}:${tag}:${contrast}`;
 }

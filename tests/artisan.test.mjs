@@ -15,11 +15,11 @@ test('27 active artisan sets retain the chosen families',()=>{
  assert.equal(artisan.length,27);assert.equal(artisan.filter(s=>s.source==='reference').length,13);assert.equal(artisan.filter(s=>s.source==='expansion').length,14);
  assert.deepEqual(artisan.slice(-14).map(s=>s.key),['rosequartz','malachite','elderwood','ivory','willow','nocturne','roseglass','terrarium','stormglass','obsidian','velvet','moonsteel','moonfire','spelllight']);
 });
-test('all 18 keep choices preserve exact models and appearance fields',()=>{
- const d=JSON.parse(fs.readFileSync(new URL('docs/eda-decisions-v1.3.0.json',root))),hashes=JSON.parse(fs.readFileSync(new URL('docs/v1.2.4-model-hashes.json',root)));let count=0;
- const kept=d.styles.filter(r=>r.action==='keep');assert.equal(kept.length,18);
- for(const row of kept){assert.deepEqual(COLLECTION.find(s=>s.key===row.key),row.catalog_before);for(const type of types){const file=`models/${row.key==='dragon'?'':row.key+'/'}${type}.glb`;assert.equal(createHash('sha256').update(fs.readFileSync(new URL(file,root))).digest('hex'),hashes[file],file);count++;}}
- assert.equal(count,126);
+test('the 13 already sculpted styles retain their exact v1.3.0 models and catalogue fields',()=>{
+ const p=JSON.parse(fs.readFileSync(new URL('docs/v1.4.0-preservation.json',root)));let count=0;
+ assert.deepEqual(p.preservedStyles,['dragon','amethyst','lagoon','gear-gold','gear-prism','cathedral','mosaic','willow','nocturne','moonsteel','moonfire','spelllight','cheeky']);
+ for(const key of p.preservedStyles){assert.deepEqual(COLLECTION.find(s=>s.key===key),p.baselineCatalog.find(s=>s.key===key));for(const type of types){const file=`models/${key==='dragon'?'':key+'/'}${type}.glb`;assert.equal(createHash('sha256').update(fs.readFileSync(new URL(file,root))).digest('hex'),p.models[file].before,file);count++;}}
+ assert.equal(count,91);
 });
 
 for(const style of artisan)for(const type of types){
@@ -42,7 +42,7 @@ for(const style of artisan)for(const type of types){
   if(style.design==='hollow'){assert.ok(!j.nodes.some(n=>n.name.startsWith('Surface_')));assert.ok(j.nodes.some(n=>n.name.startsWith('Relief_')));}
   if(style.design==='rose')assert.ok(j.nodes.some(n=>n.name.startsWith('PetalsOrCaps_'))&&j.nodes.some(n=>n.name.startsWith('LivingLeaves_')));
   if(style.design==='terrarium')assert.ok(j.nodes.some(n=>n.name.startsWith('MushroomSpots_')));
-  if(style.design==='storm')assert.ok(j.nodes.some(n=>n.name.startsWith('InternalLightning_')));
+  if(style.design==='storm')assert.ok(j.nodes.some(n=>n.name.startsWith(style.organicRevision?'SpatialLightning_':'InternalLightning_')));
   if(style.design==='luminous')assert.ok(j.materials.some(m=>m.emissiveFactor?.some(v=>v>0)));
   if(['cathedral','mosaic'].includes(style.design))assert.ok(j.nodes.filter(n=>n.name.startsWith('Pane')).length>=3);
  });
