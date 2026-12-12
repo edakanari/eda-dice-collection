@@ -1,8 +1,8 @@
 {
   "id": "eda-dragon-scale-dice",
   "title": "Eda's Dice Collection",
-  "description": "41 complete seven-die sets: 23 requested concept refinements and 18 preserved favourites; original slots 19 and 20 removed.",
-  "version": "1.3.0",
+  "description": "41 matching ten-die sets, including D2, heads/tails coins and Fate dice, for Foundry VTT 14 and Dice So Nice!",
+  "version": "1.3.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14",
@@ -34,6 +34,6 @@
   "changelog": "CHANGELOG.md",
   "url": "https://github.com/edakanari/eda-dice-collection",
   "manifest": "https://github.com/edakanari/eda-dice-collection/releases/latest/download/module.json",
-  "download": "https://github.com/edakanari/eda-dice-collection/releases/download/v1.3.0/eda-dice-collection-v1.3.0.zip",
+  "download": "https://github.com/edakanari/eda-dice-collection/releases/download/v1.3.1/eda-dice-collection-v1.3.1.zip",
   "bugs": "https://github.com/edakanari/eda-dice-collection/issues"
 }

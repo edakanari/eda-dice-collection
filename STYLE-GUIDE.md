@@ -1,6 +1,6 @@
 # Dice styles
 
-Each set includes D4, D6, D8, D10, D12, D20 and D100. The original design numbers are retained; 19 and 20 are retired.
+Each set includes D2, heads/tails coin, D4, D6, Fate (+ / blank / −), D8, D10, D12, D20 and D100. The original design numbers are retained; 19 and 20 are retired.
 
 | No. | Style | Appearance |
 |---|---|---|

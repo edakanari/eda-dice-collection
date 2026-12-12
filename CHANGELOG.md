@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1
+
+- Add matching D2, heads/tails coins and Fate dice to every style: 41 ten-die sets and 410 models.
+- Keep all 287 previously approved models byte-for-byte unchanged.
+- Verify all 410 added face orientations against Dice So Nice 6.4.6 and cannon-es.
+- Extend the editable viewer to all ten dice types and update installation documentation.
+
 ## 1.3.0
 
 - Publish 41 complete dice sets and 287 models for Foundry VTT 14 / Dice So Nice.
