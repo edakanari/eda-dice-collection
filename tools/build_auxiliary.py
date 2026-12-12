@@ -16,10 +16,10 @@ DTYPES={5120:'i1',5121:'u1',5122:'<i2',5123:'<u2',5125:'<u4',5126:'<f4'}
 WIDTH={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
 SHAPES=json.loads((ROOT/'tools/alignment.json').read_text())['shapes']
 META=[json.loads((ROOT/'docs'/p).read_text()) for p in ['model-metadata.json','collection-models.json','artisan-models.json']]
-GLYPHS=json.loads((ROOT/'build/auxiliary/glyphs.json').read_text())
+GLYPHS=None
 
 def load(path):
-    raw=path.read_bytes();n=struct.unpack_from('<I',raw,12)[0]
+    raw=path if isinstance(path,bytes) else path.read_bytes();n=struct.unpack_from('<I',raw,12)[0]
     return json.loads(raw[20:20+n]),raw[28+n:]
 
 def values(doc,binary,index):
@@ -94,6 +94,18 @@ class Writer:
         if position:acc.update(min=a.min(axis=0).tolist(),max=a.max(axis=0).tolist())
         self.doc['accessors'].append(acc);return len(self.doc['accessors'])-1
     def mesh(self,name,primitives,extras=None):
+        groups={}
+        for attrs,indices,material in primitives:
+            if not len(indices):continue
+            group=groups.setdefault((material,tuple(sorted(attrs))),[])
+            group.append((attrs,np.asarray(indices)))
+        primitives=[]
+        for (material,keys),parts in groups.items():
+            merged={k:[] for k in keys};merged_indices=[];offset=0
+            for attrs,indices in parts:
+                for k in keys:merged[k].append(attrs[k])
+                merged_indices.append(indices+offset);offset+=len(attrs['POSITION'])
+            primitives.append(({k:np.concatenate(v) for k,v in merged.items()},np.concatenate(merged_indices),material))
         exported=[]
         for attrs,indices,material in primitives:
             if not len(indices):continue
@@ -118,6 +130,8 @@ class Writer:
         path.write_bytes(struct.pack('<III',0x46546c67,2,28+len(data)+len(self.binary))+struct.pack('<II',len(data),0x4e4f534a)+data+struct.pack('<II',len(self.binary),0x004e4942)+self.binary)
 
 def lettering(label,origin,right,up,normal,height,width,max_depth=None):
+    global GLYPHS
+    if GLYPHS is None:GLYPHS=json.loads((ROOT/'build/auxiliary/glyphs.json').read_text())
     glyph=GLYPHS[label];v=np.array(glyph['vertices']);size=np.array(glyph['size']);scale=min(height/size[1],width/size[0])
     zscale=min(scale,max_depth/size[2]) if max_depth else scale
     p=np.array(origin)+scale*(v[:,0,None]*np.array(right)+v[:,1,None]*np.array(up))+zscale*v[:,2,None]*np.array(normal)
@@ -162,7 +176,7 @@ def build(style,kind):
             result=(f['value']-1)%3-1;label={-1:'−',0:'',1:'+'}[result]
             centre=vertices[f['indices']].mean(axis=0);normal=np.array(f['normal'])
             if label:
-                attrs,indices=lettering(label,centre+normal*.8,f['right'],f['up'],normal,radius*.58,radius*.69)
+                attrs,indices=lettering(label,centre+normal*info.get('numberOffset',.8),f['right'],f['up'],normal,radius*.58,radius*.69)
                 letters.append((attrs,indices,ink))
             records.append({'colliderValue':f['value'],'value':result,'label':label,'normal':f['normal'],'up':f['up'],'right':f['right']})
     else:

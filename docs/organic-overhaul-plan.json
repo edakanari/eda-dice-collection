@@ -1,0 +1,13 @@
+{
+  "targetVersion": "1.4.0",
+  "releaseHeld": true,
+  "userDirection": "Review all 41 styles; more organic, realistic crafted dice; reduce flat image treatments. Keep openwork font and improve number contrast. Rework Molten Obsidian as convincing lava. Retain verified D20 20/1 mappings.",
+  "branch": "organic-overhaul",
+  "matchingAddedTypes": [
+    "d2",
+    "dc",
+    "df"
+  ],
+  "stylesToReview": 41,
+  "stablePublicVersion": "1.3.0"
+}

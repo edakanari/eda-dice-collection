@@ -20,7 +20,8 @@ export const COLLECTION = [
     "coreA": "#a4e5ff",
     "coreB": "#ffbee9",
     "description": "Clear cyan-and-pink resin with floating holographic foil and silver numerals.",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "amethyst",
@@ -46,7 +47,8 @@ export const COLLECTION = [
     "coreA": "#afc7ec",
     "coreB": "#7247b5",
     "description": "Deep blue crystal, a silver-blue and purple galaxy core, silver numerals.",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "midnight-cheeky",
@@ -60,7 +62,8 @@ export const COLLECTION = [
     "coreB": "#7247b5",
     "rude": true,
     "description": "Original navy Midnight Galaxy cheeky variant: FUCK YOU on 20 and FUCK ME on 1. Restored for comparison with concept 05.",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "moon",
@@ -74,7 +77,8 @@ export const COLLECTION = [
     "coreB": "#8b79b9",
     "icon": "moon",
     "description": "Pale storm-blue crystal, pearlescent galaxy core and a silver crescent on 20.",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "honey",
@@ -88,7 +92,8 @@ export const COLLECTION = [
     "coreB": "#dc9b1b",
     "icon": "bee-icon",
     "description": "Honey-amber resin and sparkling liquid-style core with black bee emblem.",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "grove",
@@ -103,7 +108,8 @@ export const COLLECTION = [
     "decoration": "grove",
     "description": "Purple resin with black fairy, mushroom and woodland silhouettes; silver numerals.",
     "conceptRevision": "1.3.0",
-    "icon": "fairy-icon"
+    "icon": "fairy-icon",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "tide",
@@ -117,7 +123,8 @@ export const COLLECTION = [
     "coreB": "#21afd2",
     "icon": "crab",
     "description": "Rose-clear shell, turquoise glitter core and gold crab emblem on 20.",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "sakura",
@@ -131,7 +138,8 @@ export const COLLECTION = [
     "coreB": "#e9a7c2",
     "decoration": "sakura",
     "description": "Clear blush resin, pink core, cream-and-pink cherry flowers and fuchsia numerals.",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "familiar",
@@ -146,7 +154,8 @@ export const COLLECTION = [
     "decoration": "cat",
     "description": "Purple crystal, dark cats and curling branches with silver numerals.",
     "conceptRevision": "1.3.0",
-    "icon": "cat-icon"
+    "icon": "cat-icon",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "lagoon",
@@ -173,7 +182,8 @@ export const COLLECTION = [
     "coreB": "#b6d5f1",
     "icon": "sigil",
     "description": "A blue-and-red split shell, icy glitter core and black sun/pentagram emblem on 20.",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "opal",
@@ -186,7 +196,8 @@ export const COLLECTION = [
     "bodyB": "#a8dbf1",
     "description": "Lustrous translucent opalite with broad pastel rainbow colour, a glossy pearl clearcoat and mirrored rainbow numerals.",
     "source": "reference",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "icefoil",
@@ -199,7 +210,8 @@ export const COLLECTION = [
     "bodyB": "#439ec9",
     "description": "Clear ice-blue resin with silver, pink and violet foil inclusions.",
     "source": "reference",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "twilight",
@@ -212,7 +224,8 @@ export const COLLECTION = [
     "bodyB": "#b39bd9",
     "description": "Transparent aqua and lilac crystal with fine silver glitter and subtle numbers.",
     "source": "reference",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "cotton",
@@ -225,7 +238,8 @@ export const COLLECTION = [
     "bodyB": "#cbb0e8",
     "description": "Swirled cyan, lilac and pearl clouds with rose-pink numbers.",
     "source": "reference",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "gear-gold",
@@ -257,11 +271,12 @@ export const COLLECTION = [
     "name": "Openwork \u2014 Antique Gold",
     "family": "artisan",
     "design": "hollow",
-    "ink": "#dfbf78",
+    "ink": "#fff6e7",
     "bodyA": "#ba8b44",
     "bodyB": "#514229",
     "description": "A genuinely hollow gold framework with cogs, open faces and raised numbers.",
-    "source": "reference"
+    "source": "reference",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "hollow-copper",
@@ -269,11 +284,12 @@ export const COLLECTION = [
     "name": "Openwork \u2014 Rose Copper",
     "family": "artisan",
     "design": "hollow",
-    "ink": "#edb296",
+    "ink": "#fff6e7",
     "bodyA": "#b66d54",
     "bodyB": "#4d3338",
     "description": "A hollow rose-copper cage with cog rings and fine metal spokes.",
-    "source": "reference"
+    "source": "reference",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "astral",
@@ -285,7 +301,8 @@ export const COLLECTION = [
     "bodyA": "#754495",
     "bodyB": "#2b3978",
     "description": "Purple cosmic resin, warm foil, moons and turquoise numerals.",
-    "source": "reference"
+    "source": "reference",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "runic",
@@ -297,7 +314,8 @@ export const COLLECTION = [
     "bodyA": "#dff0f7",
     "bodyB": "#9dcde8",
     "description": "Long crystal dice with opalite sheen, copper runic rings and a compass on 20.",
-    "source": "reference"
+    "source": "reference",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "fracture",
@@ -310,7 +328,8 @@ export const COLLECTION = [
     "bodyB": "#292d37",
     "description": "Brushed silver plates split by irregular iridescent seams.",
     "source": "reference",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "cathedral",
@@ -347,7 +366,8 @@ export const COLLECTION = [
     "bodyA": "#edbecb",
     "bodyB": "#a466a2",
     "description": "Veined rose quartz with a halo of tiny faceted crystals and pale gold numbers.",
-    "source": "expansion"
+    "source": "expansion",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "malachite",
@@ -360,7 +380,8 @@ export const COLLECTION = [
     "bodyB": "#073c31",
     "description": "Deep green banded stone with polished golden numerals and fine edge inlay.",
     "source": "expansion",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "elderwood",
@@ -373,7 +394,8 @@ export const COLLECTION = [
     "bodyB": "#38271f",
     "description": "Warm carved walnut grain, knot rings and cream numerals.",
     "source": "expansion",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "ivory",
@@ -386,7 +408,8 @@ export const COLLECTION = [
     "bodyB": "#b6a383",
     "description": "Aged ivory, fine pores and hairline fissures with sepia numbers and relic marks.",
     "source": "expansion",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "willow",
@@ -422,7 +445,8 @@ export const COLLECTION = [
     "bodyA": "#f7dce6",
     "bodyB": "#eed0df",
     "description": "Clear blush glass around a sculpted rose, stem and tiny leaves.",
-    "source": "expansion"
+    "source": "expansion",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "terrarium",
@@ -435,7 +459,8 @@ export const COLLECTION = [
     "bodyB": "#80baac",
     "description": "Clear forest glass enclosing moss, little mushrooms and amber spores.",
     "source": "expansion",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "stormglass",
@@ -448,7 +473,8 @@ export const COLLECTION = [
     "bodyB": "#213e79",
     "description": "Blue-violet glass containing branching luminous lightning.",
     "source": "expansion",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "obsidian",
@@ -456,12 +482,13 @@ export const COLLECTION = [
     "name": "Molten Obsidian",
     "family": "artisan",
     "design": "lava",
-    "ink": "#ffd0a0",
+    "ink": "#fff6e7",
     "bodyA": "#252129",
     "bodyB": "#0d101a",
     "description": "Black volcanic stone with vivid orange molten fractures and ember numerals.",
     "source": "expansion",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "velvet",
@@ -474,7 +501,8 @@ export const COLLECTION = [
     "bodyB": "#382b54",
     "description": "Soft matte purple with a velvet sheen and restrained gold typography.",
     "source": "expansion",
-    "conceptRevision": "1.3.0"
+    "conceptRevision": "1.3.0",
+    "organicRevision": "1.4.0"
   },
   {
     "key": "moonsteel",

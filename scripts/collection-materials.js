@@ -9,6 +9,11 @@ export function processCrystalMaterial(style,type,material,appearance={}){
   const tag=tagOf(material);
   material.userData.edaStyle=style.key;
   material.userData.edaMotion=appearance.systemSettings?.coreMotion===false?0:1;
+  material.userData.edaCoin=['d2','dc'].includes(type);
+  if(style.organicRevision&&tag==='Eda_ResinShell'){
+    material.envMapIntensity=1;
+    material.customProgramCacheKey=()=>`eda-organic:${style.key}:${tag}`;return;
+  }
   if(style.conceptRevision&&tag==='Eda_ResinShell'){
     material.roughness=.10;material.envMapIntensity=.65;
     if(material.isMeshPhysicalMaterial){material.transmission=.94;material.thickness=2;material.ior=1.25;material.specularIntensity=.20;material.clearcoat=.12;material.clearcoatRoughness=.09;material.attenuationDistance=900;}
@@ -30,11 +35,11 @@ export function processCrystalMaterial(style,type,material,appearance={}){
     if(material.isMeshPhysicalMaterial){material.clearcoat=.02;material.specularIntensity=.1;}
     material.roughness=.32;
   }
-  material.customProgramCacheKey=()=>`eda-collection-1.2.2:${style.key}:${tag}`;
+  material.customProgramCacheKey=()=>`eda-collection-1.4.0:${style.key}:${tag}:${material.userData.edaCoin?'coin':'solid'}`;
 }
 export function compileCrystalMaterial(style,shader,material){
   const tag=tagOf(material);
-  if(style.conceptRevision&&['Eda_ResinShell','Eda_Core'].includes(tag))return;
+  if((style.conceptRevision||style.organicRevision)&&['Eda_ResinShell','Eda_Core'].includes(tag))return;
   if(!['Eda_ResinShell','Eda_Core','Eda_CoreGlitter','Eda_HoloFoil'].includes(tag))return;
   shader.uniforms.edaTime=globalThis.game?.dice3d?.uniforms?.time??PREVIEW_TIME;
   shader.uniforms.edaMotion={value:material.userData.edaMotion??1};
@@ -44,9 +49,11 @@ export function compileCrystalMaterial(style,shader,material){
   shader.vertexShader=declaration+shader.vertexShader;
   let begin='#include <begin_vertex>\nvEdaLocal=position*0.01;';
   if(tag==='Eda_CoreGlitter'){
-    const rot=`float edaAngle=edaTime*0.24*edaMotion;float edaC=cos(edaAngle);float edaS=sin(edaAngle);mat3 edaRotation=mat3(edaC,0.,edaS,0.,1.,0.,-edaS,0.,edaC);`;
+    const coin=material.userData.edaCoin;
+    const rotation=(c,s)=>coin?`mat3(${c},${s},0.,-${s},${c},0.,0.,0.,1.)`:`mat3(${c},0.,${s},0.,1.,0.,-${s},0.,${c})`;
+    const rot=`float edaAngle=edaTime*0.24*edaMotion;float edaC=cos(edaAngle);float edaS=sin(edaAngle);mat3 edaRotation=${rotation('edaC','edaS')};`;
     begin=`#include <begin_vertex>\n${rot}\ntransformed=edaRotation*transformed;vEdaLocal=transformed*0.01;`;
-    shader.vertexShader=shader.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>\nfloat edaNA=edaTime*0.24*edaMotion;objectNormal=mat3(cos(edaNA),0.,sin(edaNA),0.,1.,0.,-sin(edaNA),0.,cos(edaNA))*objectNormal;`);
+    shader.vertexShader=shader.vertexShader.replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>\nfloat edaNA=edaTime*0.24*edaMotion;objectNormal=${rotation('cos(edaNA)','sin(edaNA)')}*objectNormal;`);
   }
   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',begin);
   shader.fragmentShader=declaration+'uniform vec3 edaA;\nuniform vec3 edaB;\n'+shader.fragmentShader;

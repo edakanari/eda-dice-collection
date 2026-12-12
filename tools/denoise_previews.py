@@ -2,11 +2,14 @@
 The render geometry, dimensions and labels are retained. No generative imagery.
 """
 from pathlib import Path
-import argparse,subprocess,tempfile
+import argparse,subprocess,tempfile,json
 import numpy as np
 from PIL import Image
 p=argparse.ArgumentParser();p.add_argument('--oidn',required=True);p.add_argument('--directory',type=Path,default=Path(__file__).resolve().parents[1]/'previews/actual');p.add_argument('--pattern',default='*-set.png');args=p.parse_args()
+root=Path(__file__).resolve().parents[1]
+protected=json.loads((root/'docs/feywild-bloom-lock.json').read_text()).get('approved_render_hashes',{})
 for source in sorted(args.directory.glob(args.pattern)):
+ if source.resolve().is_relative_to(root) and source.resolve().relative_to(root).as_posix() in protected:continue
  with tempfile.TemporaryDirectory(prefix='dice-render-') as tmp:
   im=np.asarray(Image.open(source).convert('RGB'),dtype=np.float32)/255;h,w=im.shape[:2];a=Path(tmp)/'input.pfm';b=Path(tmp)/'output.pfm'
   with a.open('wb') as f:f.write(f'PF\n{w} {h}\n-1.0\n'.encode());np.flipud(im).astype('<f4').tofile(f)
